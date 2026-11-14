@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technical Support — Circuit Lab Simulator</title>
+<meta name="description" content="Technical support for Circuit Lab Simulator: how to place parts, wire pins, run a simulation, read waveforms, save and reopen circuits, and contact the developer.">
+<style>
+  :root { --bg:#0b1220; --card:#141c2e; --line:#243049; --fg:#e8edf7; --dim:#9fb0cc; --accent:#39d0f0; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; }
+  a { color: var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px 72px; }
+  header { padding: 48px 0 24px; border-bottom: 1px solid var(--line); }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  .sub { color: var(--dim); margin:0; }
+  h2 { font-size: 19px; margin: 34px 0 12px; }
+  .card { background: var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 20px; }
+  .q { font-weight: 600; margin: 0 0 6px; }
+  .a { margin: 0; color: var(--dim); }
+  .faq + .faq { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+  code { background:#0f1728; border:1px solid var(--line); border-radius:5px; padding:1px 5px; font-size:14px; }
+  footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; }
+  .zh { color: var(--dim); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Technical Support</h1>
+    <p class="sub">Circuit Lab Simulator — iPhone &amp; iPad</p>
+  </header>
+
+  <h2>Contact</h2>
+  <div class="card">
+    <p class="a" style="margin:0">
+      Email: <a href="mailto:thoexxr@hotmail.com">thoexxr@hotmail.com</a><br>
+      Please include your device model, iOS/iPadOS version, and a short description of the circuit or step that misbehaved. Screenshots help a lot. We answer within 2 business days.
+    </p>
+    <p class="zh" style="margin:10px 0 0">
+      邮箱 <a href="mailto:thoexxr@hotmail.com">thoexxr@hotmail.com</a>（请附设备型号、系统版本与问题描述，2 个工作日内回复）
+    </p>
+  </div>
+
+  <h2>Quick start</h2>
+  <div class="card faq">
+    <div class="faq">
+      <p class="q">Place a part</p>
+      <p class="a">Tap <b>元件</b> at the bottom to open the parts drawer, pick a group (power, passive, semiconductor, IC, control, display, protection, instruments, digital, helpers) and tap the part — it lands on the canvas.</p>
+    </div>
+    <div class="faq">
+      <p class="q">Wire it up</p>
+      <p class="a">Drag from one pin dot to another to draw a wire. Every simulated circuit needs a ground symbol (<b>接地</b>); a voltage source must not form a loop of ideal sources.</p>
+    </div>
+    <div class="faq">
+      <p class="q">Edit parameters</p>
+      <p class="a">Tap a part, then open <b>参数</b>. Resistor uses <code>R</code>, capacitor <code>C</code>, inductor <code>L</code>, DC source <code>V</code> — units are shown next to each field.</p>
+    </div>
+    <div class="faq">
+      <p class="q">Run and read the result</p>
+      <p class="a">Set 仿真时长 (length) and 时间步长 (time step), then tap <b>▶ 运行</b>. The status bar reports node count, frame count and solve time. Open <b>波形</b> for the dual-channel oscilloscope; drag probes onto a node to watch that voltage.</p>
+    </div>
+    <div class="faq">
+      <p class="q">Save and reopen</p>
+      <p class="a">Tap the save button — the circuit is exported as a JSON file through the system share sheet. To reopen it, use the open button and pick the JSON file. Saving keeps every part, wire and parameter.</p>
+    </div>
+  </div>
+
+  <h2>Troubleshooting</h2>
+  <div class="card faq">
+    <div class="faq">
+      <p class="q">“元件两端接在同一网络上”</p>
+      <p class="a">The solver found no voltage difference between pins. Usually a source value is <code>0</code>, two pins overlap, or a wire short-circuits the part end to end. Check the source value and the wire you just drew.</p>
+    </div>
+    <div class="faq">
+      <p class="q">“有引脚悬空”</p>
+      <p class="a">A pin has no wire attached. Connect it, or ground unused pins of ICs and gates.</p>
+    </div>
+    <div class="faq">
+      <p class="q">“方程组奇异”</p>
+      <p class="a">Usually a missing ground, a floating sub-network, or an ideal voltage source loop (two ideal sources in parallel). Add a ground and break the loop with a small resistor.</p>
+    </div>
+    <div class="faq">
+      <p class="q">The scope shows a flat line</p>
+      <p class="a">The probe is not on a node, or the simulation was not run after the last edit. Tap <b>▶ 运行</b> again and check that CH1/CH2 are connected in the scope panel.</p>
+    </div>
+    <div class="faq">
+      <p class="q">Canvas looks cropped on iPad</p>
+      <p class="a">Double-tap empty canvas to fit the circuit to screen, or open <b>布局</b> to reset panel layout.</p>
+    </div>
+  </div>
+
+  <h2>中文技术支持</h2>
+  <div class="card">
+    <p class="a" style="margin:0">
+      使用问题、仿真结果疑问或功能建议，请发邮件到 <a href="mailto:thoexxr@hotmail.com">thoexxr@hotmail.com</a>。
+      邮件中请写明：设备型号／系统版本、出问题的电路（可附 JSON 存档或用例名称）、期望结果与实际结果。
+      常见问题：
+    </p>
+    <ul class="a" style="margin:10px 0 0; padding-left:20px">
+      <li>元件放不上／找不到：底部“元件”面板按分组列出，切换分组后再点选。</li>
+      <li>运行后无波形：确认已放“接地”符号、探针接在节点上，并在修改电路后重新点“▶ 运行”。</li>
+      <li>存档打不开：存档为标准 JSON 文件，可通过系统分享面板保存到“文件”，再从“打开”按钮选择。</li>
+      <li>界面被面板挡住：双击空白处适配视图，或用“布局”恢复默认面板位置。</li>
+    </ul>
+  </div>
+
+  <footer>
+    <p style="margin:0">© 2026 Circuit Lab Simulator · <a href="index.html">Home</a> · <a href="privacy.html">Privacy Policy</a></p>
+  </footer>
+</div>
+</body>
+</html>
