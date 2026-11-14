@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circuit Lab Simulator — User Manual</title>
+<meta name="description" content="User manual for Circuit Lab Simulator: quick start, canvas gestures, scope wiring, meters, sweep controls, STEADY analysis, FFT and file handling.">
+<style>
+  :root { --bg:#0b1220; --card:#141c2e; --line:#243049; --fg:#e8edf7; --dim:#9fb0cc; --accent:#39d0f0; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 20px 72px; }
+  header { padding: 48px 0 20px; border-bottom: 1px solid var(--line); }
+  h1 { font-size: 28px; margin: 0 0 6px; letter-spacing:-.4px; }
+  .sub { color: var(--dim); margin:0; font-size:15px; }
+  .nav { display:flex; gap:10px; flex-wrap:wrap; position:sticky; top:0; z-index:9; background:rgba(11,18,32,.94); backdrop-filter:blur(8px); padding:14px 0; border-bottom:1px solid var(--line); margin-bottom:8px; }
+  .nav button { appearance:none; border:1px solid var(--line); background:var(--card); color:var(--fg); padding:7px 14px; border-radius:999px; font-size:14px; cursor:pointer; }
+  .nav button[aria-pressed="true"] { border-color:var(--accent); color:var(--accent); }
+  section.lang { display:none; }
+  section.lang.active { display:block; }
+  .item { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin-top:16px; }
+  .item h3 { font-size:17px; margin:0 0 8px; }
+  .item p { margin:0; color:var(--dim); }
+  .item b { color:var(--fg); }
+  footer { margin-top:44px; padding-top:18px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; }
+  .links { display:flex; gap:18px; flex-wrap:wrap; }
+  @media print { .nav { display:none; } section.lang { display:block !important; } body { background:#fff; color:#111; } .item { background:#fff; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Circuit Lab Simulator · User Manual</h1>
+    <p class="sub">Thirty-four parts, a touch canvas, a dual-channel scope. This page is the same manual that ships inside the app — it works offline there.</p>
+  </header>
+
+  <div class="nav" role="group" aria-label="Language">
+    <button data-go="en" aria-pressed="true">English</button>
+    <button data-go="zh" aria-pressed="false">中文</button>
+    <button data-go="ja" aria-pressed="false">日本語</button>
+    <button data-go="ko" aria-pressed="false">한국어</button>
+    <button data-go="hi" aria-pressed="false">हिन्दी</button>
+  </div>
+
+  <!-- ================= English ================= -->
+  <section class="lang active" data-lang="en" id="en">
+    <div class="item"><h3>1 · Quick start</h3><p>Pick a circuit in the top bar (<b>Load example…</b>) or build your own. Drag a part from Parts onto the canvas, or tap a part and then tap the canvas to place it. Press <b>▶</b> to simulate; the scope and meters update when the run finishes.</p></div>
+    <div class="item"><h3>2 · Canvas gestures</h3><p>Drag a part to move it. Tap a pin dot to start a wire, then tap the target pin to finish. Drag a text label to reposition it (double-tap the label to reset). Pinch with two fingers to zoom around the pinch point, or use the <b>＋ / － / fit</b> buttons on the canvas edge.</p></div>
+    <div class="item"><h3>3 · Wiring the scope</h3><p>The scope body has four terminals along its bottom edge: <b>Red1–Blk1</b> drives CH1, <b>Red2–Blk2</b> drives CH2. Wire them straight into the circuit; a floating terminal reads as ground. Scope probes can be used instead — place a probe and assign it to a channel in Properties.</p></div>
+    <div class="item"><h3>4 · Voltmeter and ammeter</h3><p>Tap a voltmeter or ammeter to open its reading popup (voltage in V, current in A). The popup’s <b>STEADY</b> button switches the scope into steady-state analysis and shows the settled value instead of the transient. Double-tap the meter for its waveform plus FFT analysis.</p></div>
+    <div class="item"><h3>5 · Scope controls</h3><p>CH1 / CH2: <b>A</b> = automatic V/div, <b>−</b> and <b>＋</b> step one division, tap the number to go back to auto. TIME: <b>−</b> and <b>＋</b> step the time base (the screen always shows 10 divisions), tap the value for auto. <b>X-Y</b> plots CH1 against CH2 as a Lissajous figure. <b>⤾</b> resets zoom and pan, <b>⛶</b> toggles fullscreen.</p></div>
+    <div class="item"><h3>6 · STEADY analysis</h3><p>STEADY extends the run to several periods of the slowest AC source and keeps only the last two, so the trace stops drifting. A marker travels along the settled curve so you can watch the Lissajous figure evolve.</p></div>
+    <div class="item"><h3>7 · Tuck the scope away</h3><p>Swipe down on the scope’s top handle to hide the waveform panel and give the canvas the full height; swipe up on the thin bar at the bottom (or just tap it) to bring it back. The fullscreen button does the same thing for a single enlarged view.</p></div>
+    <div class="item"><h3>8 · Analysis (FFT)</h3><p>Double-tap a meter, a scope probe or the scope body to open the analysis sheet: window length, window function (Hanning / rectangular / Blackman) and the FFT spectrum of the selected channel.</p></div>
+    <div class="item"><h3>9 · Files and language</h3><p><b>New</b>, <b>Save</b> and <b>Open</b> keep each circuit as a JSON file you can reopen later. The globe button switches the interface between English, 中文, 日本語, 한국어 and हिन्दी; component names stay in English on purpose.</p></div>
+    <div class="item"><h3>10 · Model assumptions</h3><p>Parts are ideal models: wires are 0 Ω, meters are non-intrusive (1 GΩ voltmeter, 0 Ω ammeter), sources are ideal, the transformer is a mutual-inductance model, and the relay uses pull-in / release hysteresis. Every model was verified against a dedicated test bench.</p></div>
+  </section>
+
+  <!-- ================= 中文 ================= -->
+  <section class="lang" data-lang="zh" id="zh">
+    <div class="item"><h3>1 · 快速上手</h3><p>在顶栏「加载示例…」里挑一个电路，或者自己搭：从左侧元件库把元件拖到画布，也可以先点元件再点画布放置。按 <b>▶</b> 运行仿真，仿真结束后示波器与表计自动刷新。</p></div>
+    <div class="item"><h3>2 · 画布手势</h3><p>拖动元件移动位置；点元件端点圆点开始画线，再点目标引脚完成连线；拖动文字标签可调整位置（双击标签复位）；双指捏合以指间中点为锚缩放画布，也可以用画布边上的 <b>＋ / － / 适配</b> 按钮。</p></div>
+    <div class="item"><h3>3 · 示波器接线</h3><p>示波器机身下方四个接线柱：<b>红1·黑1</b> → CH1，<b>红2·黑2</b> → CH2，直接用导线接进电路即可；悬空接线柱按地处理。也可以改用「示波器探头」，放置后在属性面板指定通道。</p></div>
+    <div class="item"><h3>4 · 电压表 / 电流表</h3><p>单击电压表或电流表弹出读数（电压 V、电流 A）。弹窗里的 <b>STEADY</b> 按钮会把示波器切到稳态分析，显示稳定后的数值而不是暂态过程。双击表计可看波形与 FFT 频谱。</p></div>
+    <div class="item"><h3>5 · 示波器调节</h3><p>CH1 / CH2：<b>A</b> 为自动 V/div，<b>−</b> / <b>＋</b> 每次调一档，点数值回到自动。TIME：<b>−</b> / <b>＋</b> 调时基（屏幕上始终是 10 格），点数值回自动。<b>X-Y</b> 档用 CH1 与 CH2 画李萨如图形。<b>⤾</b> 复位缩放与平移，<b>⛶</b> 切换全屏。</p></div>
+    <div class="item"><h3>6 · STEADY 稳态</h3><p>STEADY 会把仿真延长到最慢交流源的多个周期，只保留最后两个周期，波形不再漂移；曲线上有一个光点循环扫动，方便观察李萨如图形的变化。</p></div>
+    <div class="item"><h3>7 · 收起 / 调出示波器</h3><p>在示波器顶部把手上向下滑，波形面板收起、画布获得完整高度；在底部那条细杆上向上滑（或直接点一下）即可重新调出。右上角全屏按钮也能放大单看波形。</p></div>
+    <div class="item"><h3>8 · 分析（FFT）</h3><p>双击表计、示波器探头或示波器机身打开分析面板：窗口长度、窗函数（汉宁 / 矩形 / 布莱克曼）以及所选通道的 FFT 频谱。</p></div>
+    <div class="item"><h3>9 · 文件与语言</h3><p><b>新建</b> / <b>保存</b> / <b>打开</b> 把电路存成 JSON 文件，随时可以再打开。地球按钮在 English、中文、日本語、한국어、हिन्दी 之间切换界面；元件名固定用英文。</p></div>
+    <div class="item"><h3>10 · 模型假设</h3><p>元件均为理想模型：导线 0 Ω、表计不干扰电路（电压表 1 GΩ、电流表 0 Ω）、电源理想、变压器为互感模型、继电器带吸合/释放迟滞。每个模型都有独立的台架实测记录。</p></div>
+  </section>
+
+  <!-- ================= 日本語 ================= -->
+  <section class="lang" data-lang="ja" id="ja">
+    <div class="item"><h3>1 · クイックスタート</h3><p>上のバーで「サンプルを読み込む…」から回路を選ぶか、自分で組み立てます。左の部品リストからキャンバスへドラッグするか、部品をタップしてからキャンバスをタップして配置します。<b>▶</b> を押すとシミュレーションが走り、終了時にオシロとメーターが更新されます。</p></div>
+    <div class="item"><h3>2 · キャンバス操作</h3><p>部品をドラッグして移動。端子の点をタップして配線を始め、目的の端子をタップして完了します。テキストラベルはドラッグで移動（ダブルタップで元に戻る）。2本指のピンチで、その中心を基準に拡大縮小できます。キャンバス端の <b>＋ / － / フィット</b> ボタンも使えます。</p></div>
+    <div class="item"><h3>3 · オシロの配線</h3><p>オシロ本体の下辺に4つの端子があります。<b>赤1–黒1</b> が CH1、<b>赤2–黒2</b> が CH2 です。そのまま回路に配線してください。未接続の端子は接地とみなされます。代わりにプローブを使い、プロパティでチャンネルを割り当てることもできます。</p></div>
+    <div class="item"><h3>4 · 電圧計と電流計</h3><p>電圧計または電流計をタップすると読み取りポップアップが開きます（電圧は V、電流は A）。ポップアップの <b>STEADY</b> ボタンはオシロを定常解析に切り替え、過渡状態ではなく整定後の値を表示します。ダブルタップで波形と FFT 解析が開きます。</p></div>
+    <div class="item"><h3>5 · オシロの調整</h3><p>CH1 / CH2：<b>A</b> は V/div 自動、<b>−</b> / <b>＋</b> は1段ずつ変更、数値をタップすると自動に戻ります。TIME：<b>−</b> / <b>＋</b> で時間軸を変更（画面は常に10目盛）、数値をタップで自動。<b>X-Y</b> は CH1 と CH2 でリサージュ図形を描きます。<b>⤾</b> はズームと移動のリセット、<b>⛶</b> は全画面です。</p></div>
+    <div class="item"><h3>6 · STEADY（定常解析）</h3><p>STEADY は最も遅い交流源の複数周期まで計算を延長し、最後の2周期だけを残すので、波形が流れず安定します。整定曲線上をマーカーが巡るため、リサージュ図形の変化を観察できます。</p></div>
+    <div class="item"><h3>7 · オシロの格納と呼び出し</h3><p>オシロ上部のハンドルを下へスワイプすると波形パネルが格納され、キャンバスが全高になります。下部の細いバーを上へスワイプ（またはタップ）すると元に戻ります。右上の全画面ボタンでも拡大表示できます。</p></div>
+    <div class="item"><h3>8 · 解析（FFT）</h3><p>メーター、プローブ、またはオシロ本体をダブルタップすると解析シートが開きます。窓長、窓関数（ハニング / 矩形 / ブラックマン）、選択チャンネルの FFT スペクトルを確認できます。</p></div>
+    <div class="item"><h3>9 · ファイルと言語</h3><p><b>新規</b> / <b>保存</b> / <b>開く</b> で回路を JSON ファイルとして保存し、後で開き直せます。地球ボタンで English、中文、日本語、한국어、हिन्दी を切り替えられます。部品名は英語のままです。</p></div>
+    <div class="item"><h3>10 · モデルの前提</h3><p>部品は理想モデルです。配線は 0 Ω、メーターは回路に影響しません（電圧計 1 GΩ、電流計 0 Ω）。電源は理想、トランスは相互インダクタンスモデル、リレーは動作／復帰のヒステリシス付きです。各モデルは専用のテストベンチで検証済みです。</p></div>
+  </section>
+
+  <!-- ================= 한국어 ================= -->
+  <section class="lang" data-lang="ko" id="ko">
+    <div class="item"><h3>1 · 빠른 시작</h3><p>상단 바의 <b>예제 불러오기…</b>에서 회로를 고르거나 직접 만드세요. 왼쪽 부품 목록에서 캔버스로 끌어다 놓거나, 부품을 탭한 뒤 캔버스를 탭해 배치합니다. <b>▶</b>를 누르면 시뮬레이션이 실행되고, 끝나면 오실로스코프와 계측기가 갱신됩니다.</p></div>
+    <div class="item"><h3>2 · 캔버스 제스처</h3><p>부품을 끌어 이동합니다. 핀 점을 탭해 배선을 시작하고 대상 핀을 탭해 마칩니다. 텍스트 라벨은 끌어서 옮기고(두 번 탭하면 원위치), 두 손가락 핀치로 그 중심을 기준으로 확대·축소합니다. 캔버스 가장자리의 <b>＋ / － / 화면 맞춤</b> 버튼도 쓸 수 있습니다.</p></div>
+    <div class="item"><h3>3 · 오실로스코프 연결</h3><p>오실로스코프 본체 아래쪽에 네 개의 단자가 있습니다. <b>적1–흑1</b>은 CH1, <b>적2–흑2</b>는 CH2입니다. 그대로 회로에 연결하면 되고, 연결하지 않은 단자는 접지로 처리됩니다. 대신 프로브를 놓고 속성에서 채널을 지정해도 됩니다.</p></div>
+    <div class="item"><h3>4 · 전압계와 전류계</h3><p>전압계나 전류계를 탭하면 계측 창이 열립니다(전압 V, 전류 A). 창의 <b>STEADY</b> 버튼은 오실로스코프를 정상 상태 해석으로 바꿔 과도 상태가 아닌 정착값을 보여 줍니다. 두 번 탭하면 파형과 FFT 분석이 열립니다.</p></div>
+    <div class="item"><h3>5 · 오실로스코프 조정</h3><p>CH1 / CH2: <b>A</b>는 V/div 자동, <b>−</b> / <b>＋</b>는 한 단계씩 조정, 숫자를 탭하면 자동으로 돌아갑니다. TIME: <b>−</b> / <b>＋</b>로 시간축을 조정하며 화면은 항상 10칸, 숫자를 탭하면 자동입니다. <b>X-Y</b>는 CH1과 CH2로 리사주 도형을 그립니다. <b>⤾</b>는 확대·이동 초기화, <b>⛶</b>는 전체 화면입니다.</p></div>
+    <div class="item"><h3>6 · STEADY 정상 상태 해석</h3><p>STEADY는 가장 느린 교류 소스의 여러 주기까지 계산을 늘리고 마지막 두 주기만 남기므로 파형이 흐르지 않습니다. 정착 곡선 위를 마커가 돌기 때문에 리사주 도형의 변화를 관찰할 수 있습니다.</p></div>
+    <div class="item"><h3>7 · 오실로스코프 접기 / 열기</h3><p>오실로스코프 상단 손잡이를 아래로 밀면 파형 패널이 접히고 캔버스가 전체 높이를 씁니다. 아래쪽 얇은 막대를 위로 밀거나 살짝 탭하면 다시 나타납니다. 우측 상단 전체 화면 버튼으로도 크게 볼 수 있습니다.</p></div>
+    <div class="item"><h3>8 · 분석(FFT)</h3><p>계측기, 프로브, 또는 오실로스코프 본체를 두 번 탭하면 분석 시트가 열립니다. 창 길이, 창 함수(해닝 / 사각 / 블랙맨), 선택한 채널의 FFT 스펙트럼을 확인할 수 있습니다.</p></div>
+    <div class="item"><h3>9 · 파일과 언어</h3><p><b>새로 만들기</b> / <b>저장</b> / <b>열기</b>로 회로를 JSON 파일로 보관하고 다시 열 수 있습니다. 지구본 버튼으로 English, 中文, 日本語, 한국어, हिन्दी 를 전환하며, 부품 이름은 영어로 유지됩니다.</p></div>
+    <div class="item"><h3>10 · 모델 가정</h3><p>부품은 이상 모델입니다. 배선은 0 Ω, 계측기는 회로에 영향을 주지 않으며(전압계 1 GΩ, 전류계 0 Ω), 전원은 이상, 변압기는 상호 인덕턴스 모델, 릴레이는 동작·복귀 히스테리시스를 갖습니다. 모든 모델은 전용 테스트 벤치로 검증했습니다.</p></div>
+  </section>
+
+  <!-- ================= हिन्दी ================= -->
+  <section class="lang" data-lang="hi" id="hi">
+    <div class="item"><h3>1 · तुरंत शुरू करें</h3><p>ऊपरी पट्टी में <b>उदाहरण लोड करें…</b> से कोई सर्किट चुनें, या स्वयं बनाएँ। बाएँ भागों की सूची से किसी भाग को कैनवास पर खींचें, या भाग पर टैप करके कैनवास पर टैप करें। <b>▶</b> दबाने पर सिमुलेशन चलता है और समाप्त होने पर स्कोप व मीटर अपडेट हो जाते हैं।</p></div>
+    <div class="item"><h3>2 · कैनवास जेस्चर</h3><p>भाग को खींचकर हिलाएँ। पिन के बिंदु पर टैप करके तार शुरू करें, फिर लक्ष्य पिन पर टैप करके पूरा करें। टेक्स्ट लेबल को खींचकर स्थान बदलें (दो बार टैप करने पर वापस)। दो अंगुलियों से पिंच करके उसी केंद्र के चारों ओर ज़ूम करें, या कैनवास किनारे के <b>＋ / － / फ़िट</b> बटन इस्तेमाल करें।</p></div>
+    <div class="item"><h3>3 · स्कोप की वायरिंग</h3><p>स्कोप बॉडी के नीचे चार टर्मिनल हैं: <b>लाल1–काला1</b> = CH1, <b>लाल2–काला2</b> = CH2। इन्हें सीधे सर्किट में जोड़ें; खुला टर्मिनल ग्राउंड माना जाता है। चाहें तो प्रोब रखकर प्रॉपर्टीज़ में चैनल चुन सकते हैं।</p></div>
+    <div class="item"><h3>4 · वोल्टमीटर और एमीटर</h3><p>वोल्टमीटर या एमीटर पर टैप करने से रीडिंग विंडो खुलती है (वोल्टेज V, करंट A)। उस विंडो का <b>STEADY</b> बटन स्कोप को स्थिर-अवस्था विश्लेषण में बदल देता है और क्षणिक के बजाय स्थिर मान दिखाता है। दो बार टैप करने पर वेवफ़ॉर्म और FFT विश्लेषण खुलता है।</p></div>
+    <div class="item"><h3>5 · स्कोप नियंत्रण</h3><p>CH1 / CH2: <b>A</b> = स्वचालित V/div, <b>−</b> / <b>＋</b> एक-एक डिवीज़न बदलते हैं, संख्या पर टैप करने से स्वचालित पर लौटता है। TIME: <b>−</b> / <b>＋</b> समय-आधार बदलते हैं (स्क्रीन पर सदैव 10 डिवीज़न), मान पर टैप करने से स्वचालित। <b>X-Y</b> CH1 बनाम CH2 का लिसाजू आकार बनाता है। <b>⤾</b> ज़ूम/पैन रीसेट, <b>⛶</b> फ़ुलस्क्रीन।</p></div>
+    <div class="item"><h3>6 · STEADY विश्लेषण</h3><p>STEADY सबसे धीमे AC स्रोत के कई आवर्तकाल तक गणना बढ़ाता है और केवल अंतिम दो आवर्तकाल रखता है, इसलिए तरंग खिसकती नहीं। स्थिर वक्र पर एक मार्कर घूमता है, जिससे लिसाजू आकार का बदलाव देखा जा सकता है।</p></div>
+    <div class="item"><h3>7 · स्कोप छिपाएँ / दिखाएँ</h3><p>स्कोप के ऊपरी हैंडल को नीचे स्वाइप करने पर वेवफ़ॉर्म पैनल छिप जाता है और कैनवास पूरी ऊँचाई ले लेता है। नीचे की पतली पट्टी को ऊपर स्वाइप करने (या उस पर टैप करने) से वह लौट आता है। फ़ुलस्क्रीन बटन से भी बड़ा दृश्य मिलता है।</p></div>
+    <div class="item"><h3>8 · विश्लेषण (FFT)</h3><p>मीटर, प्रोब या स्कोप बॉडी पर दो बार टैप करने से विश्लेषण शीट खुलती है: विंडो लंबाई, विंडो फ़ंक्शन (हैनिंग / आयताकार / ब्लैकमैन) और चुने गए चैनल का FFT स्पेक्ट्रम।</p></div>
+    <div class="item"><h3>9 · फ़ाइलें और भाषा</h3><p><b>नया</b> / <b>सहेजें</b> / <b>खोलें</b> से हर सर्किट JSON फ़ाइल के रूप में रहता है और बाद में खोला जा सकता है। ग्लोब बटन इंटरफ़ेस को English, 中文, 日本語, 한국어, हिन्दी में बदलता है; भागों के नाम जान-बूझकर अंग्रेज़ी में हैं।</p></div>
+    <div class="item"><h3>10 · मॉडल मान्यताएँ</h3><p>भाग आदर्श मॉडल हैं: तार 0 Ω, मीटर सर्किट को प्रभावित नहीं करते (वोल्टमीटर 1 GΩ, एमीटर 0 Ω), स्रोत आदर्श, ट्रांसफ़ॉर्मर आपसी प्रेरकत्व मॉडल, और रिले में पुल-इन / रिलीज़ हिस्टीरिसिस है। हर मॉडल को अलग टेस्ट बेंच पर जाँचा गया है।</p></div>
+  </section>
+
+  <footer>
+    <p class="links"><a href="index.html">Home / 首页</a><a href="support.html">Technical Support / 技术支持</a><a href="privacy.html">Privacy Policy / 隐私政策</a></p>
+    <p style="margin:12px 0 0">© 2026 Circuit Lab Simulator · <a href="mailto:thoexxr@hotmail.com">thoexxr@hotmail.com</a></p>
+  </footer>
+</div>
+<script>
+  var btns = document.querySelectorAll('.nav button');
+  function show(code) {
+    document.querySelectorAll('section.lang').forEach(function (s) {
+      s.classList.toggle('active', s.dataset.lang === code);
+    });
+    btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.go === code)); });
+    document.documentElement.lang = code === 'zh' ? 'zh-Hans' : code;
+  }
+  btns.forEach(function (b) { b.onclick = function () { show(b.dataset.go); location.hash = b.dataset.go; }; });
+  var h = (location.hash || '').replace('#', '');
+  if (h && document.getElementById(h)) show(h);
+</script>
+</body>
+</html>
