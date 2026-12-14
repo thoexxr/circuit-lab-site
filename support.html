@@ -1,28 +1,59 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Technical Support — Circuit Lab Simulator</title>
-<meta name="description" content="Technical support for Circuit Lab Simulator: how to place parts, wire pins, run a simulation, read waveforms, save and reopen circuits, and contact the developer.">
+<meta name="description" content="Circuit Lab Simulator 技术支持与使用手册：界面与面板、画布操作、33 种元件图鉴（图标·引脚·参数·用法·物理意义）、仿真设置、示波器读数、FFT 频谱、内置示例与报错排查。">
 <style>
-  :root { --bg:#0b1220; --card:#141c2e; --line:#243049; --fg:#e8edf7; --dim:#9fb0cc; --accent:#39d0f0; }
+  :root { --bg:#0b1220; --card:#141c2e; --line:#243049; --fg:#e8edf7; --dim:#9fb0cc; --accent:#39d0f0; --warm:#f6c945; }
   * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif; }
   a { color: var(--accent); text-decoration:none; }
   a:hover { text-decoration:underline; }
-  .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px 72px; }
-  header { padding: 48px 0 24px; border-bottom: 1px solid var(--line); }
-  h1 { font-size: 28px; margin: 0 0 8px; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px 80px; }
+  header { padding: 48px 0 20px; border-bottom: 1px solid var(--line); }
+  h1 { font-size: 28px; margin: 0 0 6px; }
   .sub { color: var(--dim); margin:0; }
-  h2 { font-size: 19px; margin: 34px 0 12px; }
-  .card { background: var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 20px; }
-  .q { font-weight: 600; margin: 0 0 6px; }
-  .a { margin: 0; color: var(--dim); }
-  .faq + .faq { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
-  code { background:#0f1728; border:1px solid var(--line); border-radius:5px; padding:1px 5px; font-size:14px; }
-  footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; }
-  .zh { color: var(--dim); }
+  h2 { font-size: 22px; margin: 44px 0 6px; }
+  .h2en { color:var(--dim); font-size:12.5px; letter-spacing:.06em; text-transform:uppercase; margin:0 0 14px; }
+  h3 { font-size: 17px; margin: 26px 0 10px; }
+  h3 small { color:var(--dim); font-weight:400; font-size:12.5px; margin-left:6px; }
+  p { margin: 10px 0; }
+  .card { background: var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin:12px 0; }
+  .toc { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:8px; margin:18px 0 8px; }
+  .toc-item { display:block; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:rgba(127,127,127,.05); color:var(--fg); }
+  .toc-item b { display:block; font-size:14px; }
+  .toc-item span { color:var(--dim); font-size:11.5px; }
+  .steps { counter-reset: s; }
+  .step { position:relative; padding: 12px 16px 12px 52px; border:1px solid var(--line); border-radius:12px; background:var(--card); margin:10px 0; }
+  .step::before { counter-increment: s; content: counter(s); position:absolute; left:14px; top:14px; width:24px; height:24px; border-radius:50%; background:rgba(57,208,240,.15); color:var(--accent); font-weight:700; font-size:13px; display:flex; align-items:center; justify-content:center; }
+  .step b { color:#fff; }
+  table { width:100%; border-collapse:collapse; margin:10px 0; font-size:14.5px; }
+  th, td { text-align:left; vertical-align:top; padding:9px 10px; border-bottom:1px solid var(--line); }
+  th { color:var(--dim); font-weight:600; font-size:13px; }
+  td .sub { color:var(--dim); font-size:12.5px; }
+  code { background:#0f1728; border:1px solid var(--line); border-radius:5px; padding:1px 5px; font-size:13.5px; }
+  .pgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(330px,1fr)); gap:12px; margin:10px 0 8px; }
+  .part { display:flex; gap:14px; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; }
+  .sym { flex:0 0 104px; height:88px; display:flex; align-items:center; justify-content:center; border:1px solid var(--line); border-radius:10px; background:#0e1526; }
+  .sym svg { width:92px; height:74px; color:var(--accent); }
+  .pbody { flex:1; min-width:0; }
+  .pbody h3 { margin:0 0 2px; font-size:16px; }
+  .pins { color:var(--dim); font-size:12.5px; margin-bottom:6px; }
+  .desc { margin:0 0 8px; font-size:14px; line-height:1.7; }
+  .fml, .tip { font-size:12.5px; line-height:1.6; margin:6px 0; padding-left:8px; border-left:2px solid var(--line); color:var(--dim); }
+  .fml span, .tip span { display:inline-block; margin-right:6px; padding:0 5px; border-radius:4px; font-size:11px; color:var(--accent); background:rgba(57,208,240,.12); }
+  .tip span { color:var(--warm); background:rgba(246,201,69,.14); }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 4px; }
+  .chip { font-size:11.5px; color:#cfe0f5; background:#182338; border:1px solid var(--line); border-radius:999px; padding:2px 9px; }
+  .chip i { color:var(--dim); font-style:normal; margin-left:4px; }
+  .chip.muted { color:var(--dim); }
+  footer { margin-top: 46px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; }
+  .note { font-size:13px; color:var(--dim); }
+  .tag { display:inline-block; font-size:11px; padding:1px 7px; border-radius:6px; background:rgba(57,208,240,.12); color:var(--accent); margin-left:6px; vertical-align:2px; }
+  ul { padding-left: 20px; }
+  li { margin: 5px 0; }
 </style>
 </head>
 <body>
@@ -55,86 +86,540 @@
   </div>
 </div>
 <!-- PL:SHOTS:END -->
-
-    <p class="sub">Circuit Lab Simulator — iPhone &amp; iPad</p>
+    <p class="sub">Circuit Lab Simulator — iPhone &amp; iPad · 使用手册与元件图鉴</p>
+    <div class="toc"><a href="#quick" class="toc-item"><b>快速上手</b><span>Quick start</span></a><a href="#ui" class="toc-item"><b>界面与面板</b><span>Interface</span></a><a href="#canvas" class="toc-item"><b>画布操作</b><span>Canvas gestures</span></a><a href="#parts" class="toc-item"><b>元件图鉴（33 种）</b><span>Component reference</span></a><a href="#sim" class="toc-item"><b>仿真设置</b><span>Simulation</span></a><a href="#scope" class="toc-item"><b>示波器与读数</b><span>Scope &amp; meters</span></a><a href="#fft" class="toc-item"><b>频谱分析</b><span>FFT analysis</span></a><a href="#examples" class="toc-item"><b>内置示例（10 个）</b><span>Examples</span></a><a href="#files" class="toc-item"><b>保存、语言与隐私</b><span>Files &amp; language</span></a><a href="#errors" class="toc-item"><b>常见报错排查</b><span>Troubleshooting</span></a><a href="#models" class="toc-item"><b>模型假设</b><span>Model assumptions</span></a><a href="#contact" class="toc-item"><b>联系我们</b><span>Contact</span></a></div>
   </header>
 
-  <h2>Contact</h2>
+  <h2 id="quick">快速上手</h2>
+  <div class="h2en">Quick start</div>
+  <div class="steps">
+    <div class="step"><b>放元件</b><span class="tag">Pro</span>：在左侧元件库里按住某个元件约 0.3 秒，拖到画布上松手，元件就落在松手的位置。只点一下不会添加；拖回元件库松手即取消。</div>
+    <div class="step"><b>连线</b>：元件引脚是浅灰圆点。按住一个引脚 0.1 秒会自动进入「连线」模式（也可直接点顶栏的连线按钮），拖到另一个引脚附近松手，会自动吸附对齐并连成同一个网络。</div>
+    <div class="step"><b>设参数</b>：点一下元件，右侧属性面板会列出它的可调参数与「元件说明」；点数值即可改写，改完自动重算。</div>
+    <div class="step"><b>跑仿真</b>：在顶栏设「总时长」与「间隔」（间隔默认取总时长的 1/100），点 ▶ 运行。瞬态模式从 t = 0 算到总时长后自动停；稳态模式会一直循环运行。</div>
+    <div class="step"><b>看波形</b>：波形区按时间滚动，播放头与曲线同步；点元件可读它两端的 u(t) 与流过的 i(t)，双击表计/机身可打开频谱分析。</div>
+  </div>
+
+  <h2 id="ui">界面与面板</h2>
+  <div class="h2en">Interface</div>
   <div class="card">
-    <p class="a" style="margin:0">
-      Email: <a href="mailto:thoexxr@hotmail.com">thoexxr@hotmail.com</a><br>
-      Please include your device model, iOS/iPadOS version, and a short description of the circuit or step that misbehaved. Screenshots help a lot. We answer within 2 business days.
-    </p>
-    <p class="zh" style="margin:10px 0 0">
-      邮箱 <a href="mailto:thoexxr@hotmail.com">thoexxr@hotmail.com</a>（请附设备型号、系统版本与问题描述，2 个工作日内回复）
-    </p>
+    <p><b>顶栏</b>：从左到右依次是 示例电路、运行 ▶ / 暂停、新建画布、撤销 / 重做、打开（文件夹图标）、保存（下载图标）、连线模式、语言（地球图标，含「跟随系统」）、帮助（? 说明书），以及「总时长 / 间隔 / 瞬态·稳态」三个设置框和状态条。窄屏时整排按钮可以横向滑动。</p>
+    <p><b>左侧元件库</b>：按 电源 → 无源 → 半导体 → 集成电路 → 开关/继电器 → 保护/其他 → 仪表 → 数字门 分组，条目显示的就是画布上的同一套符号。</p>
+    <p><b>右侧属性面板</b>：选中元件后显示名称、可调参数、实时读数（u、i）、旋转/删除按钮，以及这段元件说明。</p>
+    <p><b>画布</b>：网格底，元件落在网格上，交点自动对齐；单指拖元件、空白处拖动平移、双指捏合缩放（以两指中点为锚，不回弹）。</p>
+    <p><b>波形区</b>：可上下拖动调整高度，可下滑收起、点细条再调出；也能全屏放大单看。</p>
   </div>
 
-  <h2>Quick start</h2>
-  <div class="card faq">
-    <div class="faq">
-      <p class="q">Place a part</p>
-      <p class="a">Tap <b>元件</b> at the bottom to open the parts drawer, pick a group (power, passive, semiconductor, IC, control, display, protection, instruments, digital, helpers) and tap the part — it lands on the canvas.</p>
-    </div>
-    <div class="faq">
-      <p class="q">Wire it up</p>
-      <p class="a">Drag from one pin dot to another to draw a wire. Every simulated circuit needs a ground symbol (<b>接地</b>); a voltage source must not form a loop of ideal sources.</p>
-    </div>
-    <div class="faq">
-      <p class="q">Edit parameters</p>
-      <p class="a">Tap a part, then open <b>参数</b>. Resistor uses <code>R</code>, capacitor <code>C</code>, inductor <code>L</code>, DC source <code>V</code> — units are shown next to each field.</p>
-    </div>
-    <div class="faq">
-      <p class="q">Run and read the result</p>
-      <p class="a">Set 仿真时长 (length) and 时间步长 (time step), then tap <b>▶ 运行</b>. The status bar reports node count, frame count and solve time. Open <b>波形</b> for the dual-channel oscilloscope; drag probes onto a node to watch that voltage.</p>
-    </div>
-    <div class="faq">
-      <p class="q">Save and reopen</p>
-      <p class="a">Tap the save button — the circuit is exported as a JSON file through the system share sheet. To reopen it, use the open button and pick the JSON file. Saving keeps every part, wire and parameter.</p>
-    </div>
-  </div>
-
-  <h2>Troubleshooting</h2>
-  <div class="card faq">
-    <div class="faq">
-      <p class="q">“元件两端接在同一网络上”</p>
-      <p class="a">The solver found no voltage difference between pins. Usually a source value is <code>0</code>, two pins overlap, or a wire short-circuits the part end to end. Check the source value and the wire you just drew.</p>
-    </div>
-    <div class="faq">
-      <p class="q">“有引脚悬空”</p>
-      <p class="a">A pin has no wire attached. Connect it, or ground unused pins of ICs and gates.</p>
-    </div>
-    <div class="faq">
-      <p class="q">“方程组奇异”</p>
-      <p class="a">Usually a missing ground, a floating sub-network, or an ideal voltage source loop (two ideal sources in parallel). Add a ground and break the loop with a small resistor.</p>
-    </div>
-    <div class="faq">
-      <p class="q">The scope shows a flat line</p>
-      <p class="a">The probe is not on a node, or the simulation was not run after the last edit. Tap <b>▶ 运行</b> again and check that CH1/CH2 are connected in the scope panel.</p>
-    </div>
-    <div class="faq">
-      <p class="q">Canvas looks cropped on iPad</p>
-      <p class="a">Double-tap empty canvas to fit the circuit to screen, or open <b>布局</b> to reset panel layout.</p>
-    </div>
-  </div>
-
-  <h2>中文技术支持</h2>
+  <h2 id="canvas">画布操作</h2>
+  <div class="h2en">Canvas gestures</div>
+  <table>
+    <tr><th>操作</th><th>手势 / 按钮</th><th>说明</th></tr>
+    <tr><td>放元件</td><td>库里按住 0.3 s → 拖到画布松手</td><td>只点一下不会添加；拖回元件库松手即取消</td></tr>
+    <tr><td>移动元件</td><td>单指拖动元件</td><td>导线跟着元件一起动，不会断开</td></tr>
+    <tr><td>平移画布</td><td>拖动空白处</td><td>画到边缘时用它挪视野</td></tr>
+    <tr><td>缩放</td><td>双指捏合</td><td>以两指中点为锚，松手不回弹</td></tr>
+    <tr><td>进入连线</td><td>按住引脚 0.1 s / 顶栏「连线」</td><td>按在导线上不会进入连线模式</td></tr>
+    <tr><td>删除导线</td><td>在导线上长按 1 s</td><td>会二次确认，确认后整条线删除</td></tr>
+    <tr><td>旋转元件</td><td>属性面板「旋转」</td><td>每次 90°，引脚位置随之旋转</td></tr>
+    <tr><td>删除元件</td><td>属性面板「删除」</td><td>元件与其连线一并移除</td></tr>
+    <tr><td>撤销 / 重做</td><td>顶栏 ↶ / ↷</td><td>每一步放置、移动、改参数都可回退</td></tr>
+  </table>
   <div class="card">
-    <p class="a" style="margin:0">
-      使用问题、仿真结果疑问或功能建议，请发邮件到 <a href="mailto:thoexxr@hotmail.com">thoexxr@hotmail.com</a>。
-      邮件中请写明：设备型号／系统版本、出问题的电路（可附 JSON 存档或用例名称）、期望结果与实际结果。
-      常见问题：
-    </p>
-    <ul class="a" style="margin:10px 0 0; padding-left:20px">
-      <li>元件放不上／找不到：底部“元件”面板按分组列出，切换分组后再点选。</li>
-      <li>运行后无波形：确认已放“接地”符号、探针接在节点上，并在修改电路后重新点“▶ 运行”。</li>
-      <li>存档打不开：存档为标准 JSON 文件，可通过系统分享面板保存到“文件”，再从“打开”按钮选择。</li>
-      <li>界面被面板挡住：双击空白处适配视图，或用“布局”恢复默认面板位置。</li>
+    <p><b>走线规则（很重要）</b>：一条导线只在起点和末端连接。中途经过的引脚、与其他导线的交叉都不自动连接；只有最后一个点落在引脚或导线上时才在末端接通。交叉处没有接点就不合并——需要中途连接时，在那里补一个接点。</p>
+    <p class="note">这也是「看起来连上了、仿真却说没连」的最常见原因。</p>
+  </div>
+
+  <h2 id="parts">元件图鉴 · 33 种</h2>
+  <div class="h2en">Component reference</div>
+  <p class="note">图标即画布上的符号：引脚位置、极性、内部标记与 App 内一致。点数值可改参数，改完自动重算。</p>
+<h3 class="gtitle" id="g-电源-Sources">电源 Sources</h3>
+<div class="pgrid">
+<article class="part" id="p-vdc">
+  <div class="sym"><svg class="sym" viewBox="-32 -26 64 52" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="-24" y1="0" x2="-13" y2="0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><line x1="13" y1="0" x2="24" y2="0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><circle cx="0" cy="0" r="13" fill="rgba(60,130,246,.05)" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></circle><path d="M -9.5 -2 L -2.5 -2 M -6 -5.5 L -6 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path><line x1="3.5" y1="-2" x2="9.5" y2="-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></svg></div>
+  <div class="pbody">
+    <h3>直流电压源 <small>DC Source</small></h3>
+    <div class="pins">接线：左端为正、右端为负（未旋转时）</div>
+    <p class="desc">输出恒定电压，未旋转时左侧为正端、右侧为负端。电压设 0 相当于短路线；直接短路会因电流过大触发仿真告警，记得串限流元件。</p>
+    <div class="fml"><span>物理</span>u = 常数；理想电压源内阻为零，电流由外电路决定</div>
+    <div class="chips"><span class="chip">电压<i>V</i></span></div>
+    <div class="tip"><span>提示</span>不要把 0 V 的电压源直接并到另一电压源上，也不要把电压源两端短接——仿真会报过流/奇异。</div>
+  </div>
+</article>
+<article class="part" id="p-vac">
+  <div class="sym"><svg class="sym" viewBox="-32 -26 64 52" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="-24" y1="0" x2="-13" y2="0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><line x1="13" y1="0" x2="24" y2="0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><circle cx="0" cy="0" r="13" fill="rgba(240,160,60,.06)" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></circle><path d="M -8 0 q 4 -8 8 0 q 4 8 8 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+  <div class="pbody">
+    <h3>交流电压源 <small>AC Source</small></h3>
+    <div class="pins">接线：左、右两端；另一端通常接地</div>
+    <p class="desc">可输出正弦、方波、三角波等波形，幅度按峰值、频率按 Hz 设定。用作电路的激励源，另一端一般接地；改变频率可以看到电容、电感带来的相位差。</p>
+    <div class="fml"><span>物理</span>u(t) = offset + amp·sin(2πft + φ)；波形可切正弦/方波/三角/锯齿/脉冲/噪声</div>
+    <div class="chips"><span class="chip">幅值（峰值）<i>V</i></span><span class="chip">频率<i>Hz</i></span><span class="chip">直流偏置<i>V</i></span><span class="chip">初相位（0–1）<i>周期</i></span><span class="chip">占空比（方波/脉冲）<i>0–1</i></span></div>
+    <div class="tip"><span>提示</span>改变频率观察电容、电感引起的相位差；幅值填的是峰值而不是有效值。</div>
+  </div>
+</article>
+</div>
+<h3 class="gtitle" id="g-无源-Passive">无源 Passive</h3>
+<div class="pgrid">
+<article class="part" id="p-resistor">
+  <div class="sym"><svg class="sym" viewBox="-32 -26 64 52" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="-24" y1="0" x2="-14" y2="0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><line x1="14" y1="0" x2="24" y2="0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><rect x="-14" y="-7.5" width="28" height="15" rx="1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></rect></svg></div>
+  <div class="pbody">
+    <h3>电阻 <small>Resistor</small></h3>
+    <div class="pins">接线：左右两端，无极性</div>
+    <p class="desc">遵循欧姆定律 U = I·R，串联分压、并联分流，也用来做上拉/下拉和限流。阻值给到 1e9 量级相当于断路，给 0 相当于一根导线。</p>
+    <div class="fml"><span>物理</span>u(t) = R·i(t)；串联分压、并联分流，功率 p = i²R</div>
+    <div class="chips"><span class="chip">阻值 R<i>Ω</i></span></div>
+    <div class="tip"><span>提示</span>阻值 0 相当于一根导线，1e9 量级相当于断路；用它做限流、上拉/下拉最省事。</div>
+  </div>
+</article>
+<article class="part" id="p-capacitor">
+  <div class="sym"><svg class="sym" viewBox="-32 -26 64 52" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="-24" y1="0" x2="-4.5" y2="0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><line x1="4.5" y1="0" x2="24" y2="0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><line x1="-4.5" y1="-13" x2="-4.5" y2="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></line><line x1="4.5" y1="-13" x2="4.5" y2="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></line></svg></div>
+  <div class="pbody">
+    <h3>电容 <small>Capacitor</small></h3>
+    <div class="pins">接线：左右两端，无极性</div>
+    <p class="desc">储能元件，i = C·du/dt，隔直通交，常用于滤波、耦合和定时。充电曲线由 R 与 C 决定，「初始电压」可给电容预先充电，模拟上电瞬间的状态。</p>
+    <div class="fml"><span>物理</span>i = C·du/dt；储能 E = ½CU²；与 R 组成 τ = RC</div>
+    <div class="chips"><span class="chip">容值 C<i>F</i></span><span class="chip">初始电压<i>V</i></span></div>
+    <div class="tip"><span>提示</span>「初始电压」可给电容预充电，用来复现上电瞬间的状态；容值单位是法拉，100 µF 要写 0.0001。</div>
+  </div>
+</article>
+<article class="part" id="p-inductor">
+  <div class="sym"><svg class="sym" viewBox="-32 -26 64 52" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="-24" y1="0" x2="-20" y2="0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><line x1="20" y1="0" x2="24" y2="0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><path d="M -20 0 a5 5 0 0 1 10 0 a5 5 0 0 1 10 0 a5 5 0 0 1 10 0 a5 5 0 0 1 10 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+  <div class="pbody">
+    <h3>电感 <small>Inductor</small></h3>
+    <div class="pins">接线：左右两端，无极性</div>
+    <p class="desc">L·di/dt = u，电流不能突变，通直阻交，常用于滤波、储能与谐振。与电容组成 LC 回路时要注意振荡与阻尼。</p>
+    <div class="fml"><span>物理</span>u = L·di/dt；储能 E = ½LI²；电流不能突变</div>
+    <div class="chips"><span class="chip">感值 L<i>H</i></span><span class="chip">初始电流<i>A</i></span></div>
+    <div class="tip"><span>提示</span>与电容组成 LC 回路会出现振荡，注意阻尼；电感断开瞬间会产生很高的感应电压。</div>
+  </div>
+</article>
+<article class="part" id="p-transformer">
+  <div class="sym"><svg class="sym" viewBox="-40 -40 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="-24" y1="-24" x2="-18" y2="-24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><line x1="18" y1="-24" x2="24" y2="-24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><circle cx="-11.5" cy="-24" r="3.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></circle><circle cx="-4" cy="-24" r="3.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></circle><circle cx="3.5" cy="-24" r="3.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></circle><circle cx="11" cy="-24" r="3.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></circle><line x1="-24" y1="24" x2="-18" y2="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><line x1="18" y1="24" x2="24" y2="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><circle cx="-11.5" cy="24" r="3.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></circle><circle cx="-4" cy="24" r="3.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></circle><circle cx="3.5" cy="24" r="3.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></circle><circle cx="11" cy="24" r="3.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></circle><line x1="-3" y1="-30" x2="-3" y2="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></line><line x1="3" y1="-30" x2="3" y2="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></line><circle cx="-20" cy="-33" r="2" fill="currentColor" stroke="none"></circle><circle cx="-20" cy="15" r="2" fill="currentColor" stroke="none"></circle><text fill="#8a94ab" stroke="none" x="30" y="-27" font-size="8">1</text><text fill="#8a94ab" stroke="none" x="30" y="21" font-size="8">2</text></svg></div>
+  <div class="pbody">
+    <h3>变压器（互感） <small>Transformer</small></h3>
+    <div class="pins">接线：四个端子：上排是一次绕组两端，下排是二次绕组两端</div>
+    <p class="desc">通过磁耦合按电感比变换电压（变比约 √(L2/L1)），一次侧与二次侧在电气上隔离。适合演示升压/降压与阻抗变换，不能传递直流。</p>
+    <div class="fml"><span>物理</span>变比 ≈ √(L2/L1)；k 越接近 1 漏感越小；不能传递直流</div>
+    <div class="chips"><span class="chip">耦合系数 k<i>0–1</i></span><span class="chip">一次电感 L1<i>H</i></span><span class="chip">二次电感 L2<i>H</i></span></div>
+    <div class="tip"><span>提示</span>一次侧与二次侧在电气上隔离；要演示升压/降压时改 L2 与 L1 的比例。</div>
+  </div>
+</article>
+<article class="part" id="p-crystal">
+  <div class="sym"><svg class="sym" viewBox="-32 -26 64 52" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="-24" y1="0" x2="-8" y2="0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><line x1="8" y1="0" x2="24" y2="0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><line x1="-8" y1="-13" x2="-8" y2="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></line><line x1="8" y1="-13" x2="8" y2="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></line><rect x="-5" y="-9" width="10" height="18" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></rect></svg></div>
+  <div class="pbody">
+    <h3>晶振 <small>Crystal</small></h3>
+    <div class="pins">接线：左右两端</div>
+    <p class="desc">高 Q 值的压电谐振元件，等效为很窄的通带（BVD 模型，谐振频率约 1/(2π√(L1·C1))）。常配合反相放大器做时钟振荡，频率靠「动态电感 L1」「动态电容 C1」调出来。</p>
+    <div class="fml"><span>物理</span>BVD 模型，谐振频率 ≈ 1/(2π√(L1·C1))，Q 值很高、通带极窄</div>
+    <div class="chips"><span class="chip">动态电阻 R1<i>Ω</i></span><span class="chip">动态电感 L1<i>H</i></span><span class="chip">动态电容 C1<i>F</i></span><span class="chip">并联电容 C0<i>F</i></span></div>
+    <div class="tip"><span>提示</span>常配合反相放大器做时钟振荡；想改频率就改 L1 或 C1，两者要同时改才明显。</div>
+  </div>
+</article>
+</div>
+<h3 class="gtitle" id="g-半导体-Semiconductors">半导体 Semiconductors</h3>
+<div class="pgrid">
+<article class="part" id="p-diode">
+  <div class="sym"><svg class="sym" viewBox="-32 -26 64 52" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="-24" y1="0" x2="-7" y2="0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><line x1="7" y1="0" x2="24" y2="0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><path d="M -7 -9 L -7 9 L 7 0 Z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path><line x1="7" y1="-9" x2="7" y2="9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></line></svg></div>
+  <div class="pbody">
+    <h3>二极管 <small>Diode</small></h3>
+    <div class="pins">接线：左侧是阳极（+），右侧是阴极（−）</div>
+    <p class="desc">阳极到阴极单向导通，正向压降约 0.6–0.7 V（随电流增大），反向视为开路。左侧是阳极、右侧是阴极；常用于整流、限幅与续流保护。</p>
+    <div class="fml"><span>物理</span>指数型 I–V：正向压降约 0.6–0.7 V，随电流增大；反向视为开路</div>
+    <div class="chips"><span class="chip">饱和电流 Is<i>A</i></span><span class="chip">热电压 vt<i>V</i></span></div>
+    <div class="tip"><span>提示</span>接反了就是开路；整流、限幅、续流保护都用它。</div>
+  </div>
+</article>
+<article class="part" id="p-led">
+  <div class="sym"><svg class="sym" viewBox="-32 -26 64 52" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="-24" y1="0" x2="-7" y2="0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><line x1="7" y1="0" x2="24" y2="0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><path d="M -7 -9 L -7 9 L 7 0 Z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path><line x1="7" y1="-9" x2="7" y2="9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></line><path d="M 3 -12 L 9 -18 M 6 -14 L 9 -18 M 6 -16 L 9 -18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path><path d="M 6 -18 L 12 -22 L 8 -15 Z" fill="currentColor" stroke="none"></path></svg></div>
+  <div class="pbody">
+    <h3>LED 发光二极管 <small>LED</small></h3>
+    <div class="pins">接线：左侧阳极、右侧阴极（与二极管相同）</div>
+    <p class="desc">发光二极管，正向导通时发光，压降比普通二极管高（约 2 V）。务必串限流电阻，否则电流会过大，仿真里也容易报过流。</p>
+    <div class="fml"><span>物理</span>正向压降约 2 V，比普通二极管高；电流达到 Ion 时画面里的灯亮起</div>
+    <div class="chips"><span class="chip">导通电流 Ion<i>A</i></span><span class="chip">饱和电流 Is<i>A</i></span><span class="chip">斜率电压 vt<i>V</i></span></div>
+    <div class="tip"><span>提示</span>一定串限流电阻，例如 5 V 供电串 330 Ω 左右；直接接电源会过流。</div>
+  </div>
+</article>
+<article class="part" id="p-bjt">
+  <div class="sym"><svg class="sym" viewBox="-54 -56 96 112" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="0" cy="0" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></circle><line x1="-8" y1="-6" x2="-8" y2="6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><line x1="-48" y1="0" x2="-8" y2="0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><line x1="-8" y1="-4" x2="0" y2="-22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><line x1="0" y1="-22" x2="0" y2="-48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><line x1="-8" y1="4" x2="0" y2="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><line x1="0" y1="22" x2="0" y2="48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><path d="M -4 3 L 2 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end=""></path><path d="M -3 2 L 4 14 L -3 13 Z" fill="currentColor" stroke="none"></path><text fill="#8a94ab" stroke="none" x="12" y="-14" font-size="9">C</text><text fill="#8a94ab" stroke="none" x="-20" y="-8" font-size="9">B</text><text fill="#8a94ab" stroke="none" x="12" y="22" font-size="9">E</text></svg></div>
+  <div class="pbody">
+    <h3>NPN 三极管 <small>NPN BJT</small></h3>
+    <div class="pins">接线：上方 C（集电极）、左侧 B（基极）、下方 E（发射极）</div>
+    <p class="desc">电流控制器件，基极电流按 β 放大成集电极电流，可做开关或放大。上方是集电极、左侧是基极、下方是发射极，别把引脚接反。</p>
+    <div class="fml"><span>物理</span>Ic = β·Ib；基极—发射极约 0.7 V 导通；做开关时让它进入饱和</div>
+    <div class="chips"><span class="chip">正向 β<i></i></span><span class="chip">饱和电流 Is<i>A</i></span><span class="chip">热电压 vt<i>V</i></span></div>
+    <div class="tip"><span>提示</span>引脚别接反（C/B/E 位置见符号标注）；基极悬空时三极管不会导通。</div>
+  </div>
+</article>
+<article class="part" id="p-mos-nch">
+  <div class="sym"><svg class="sym" viewBox="-32 -26 64 52" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="-24" y1="0" x2="-14" y2="0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><line x1="14" y1="0" x2="24" y2="0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><line x1="-14" y1="0" x2="14" y2="0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></line><line x1="-10" y1="9" x2="10" y2="9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><line x1="0" y1="48" x2="0" y2="9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><line x1="0" y1="-6" x2="0" y2="6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 2"></line><path d="M 13 -5 L 6 0 L 13 5 Z" fill="currentColor" stroke="none"></path><text fill="#8a94ab" stroke="none" x="-26" y="-7" text-anchor="end" font-size="8" font-weight="700">D</text><text fill="#8a94ab" stroke="none" x="26" y="-7" font-size="8" font-weight="700">S</text><text fill="#8a94ab" stroke="none" x="6" y="44" font-size="8" font-weight="700">G</text></svg></div>
+  <div class="pbody">
+    <h3>NMOS 管 <small>NMOS</small></h3>
+    <div class="pins">接线：左 D（漏极）、下 G（栅极）、右 S（源极）</div>
+    <p class="desc">栅极电压高于阈值（默认 1.5 V，可在属性里改）时导通，是电压控制开关，输入阻抗极高。栅极不要悬空，用下拉电阻定到低电平。</p>
+    <div class="fml"><span>物理</span>Vgs &gt; Vth 时导通，平方律 Id ≈ ½kp(Vgs−Vth)²(1+λVds)；电压控制、输入阻抗极高</div>
+    <div class="chips"><span class="chip">阈值 Vth<i>V</i></span><span class="chip">kp<i>A/V²</i></span><span class="chip">λ<i></i></span></div>
+    <div class="tip"><span>提示</span>栅极不要悬空，用下拉电阻定到低电平，否则状态不确定。</div>
+  </div>
+</article>
+<article class="part" id="p-mos-pch">
+  <div class="sym"><svg class="sym" viewBox="-32 -26 64 52" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="-24" y1="0" x2="-14" y2="0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><line x1="14" y1="0" x2="24" y2="0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><line x1="-14" y1="0" x2="14" y2="0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></line><line x1="-10" y1="9" x2="10" y2="9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><line x1="0" y1="48" x2="0" y2="9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><line x1="0" y1="-6" x2="0" y2="6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 2"></line><path d="M 6 -5 L 13 0 L 6 5 Z" fill="currentColor" stroke="none"></path><text fill="#8a94ab" stroke="none" x="-26" y="-7" text-anchor="end" font-size="8" font-weight="700">D</text><text fill="#8a94ab" stroke="none" x="26" y="-7" font-size="8" font-weight="700">S</text><text fill="#8a94ab" stroke="none" x="6" y="44" font-size="8" font-weight="700">G</text></svg></div>
+  <div class="pbody">
+    <h3>PMOS 管 <small>PMOS</small></h3>
+    <div class="pins">接线：左 D、下 G、右 S（与 NMOS 同一画法）</div>
+    <p class="desc">栅极低于源极约 1.5 V（阈值可调）时导通，常放在电源高端做高边开关。栅极同样不要悬空，用上拉电阻定到高电平。</p>
+    <div class="fml"><span>物理</span>Vgs 比阈值更负（栅极低于源极约 1.5 V）时导通；常做高边开关</div>
+    <div class="chips"><span class="chip">阈值 Vth<i>V</i></span><span class="chip">kp<i>A/V²</i></span><span class="chip">λ<i></i></span></div>
+    <div class="tip"><span>提示</span>源极一般接电源正端；栅极用上拉电阻定到高电平才是关断状态。</div>
+  </div>
+</article>
+</div>
+<h3 class="gtitle" id="g-集成电路-ICs">集成电路 ICs</h3>
+<div class="pgrid">
+<article class="part" id="p-ic-opamp">
+  <div class="sym"><svg class="sym" viewBox="-58 -34 116 68" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="-48" y1="-24" x2="-22" y2="-24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><line x1="-48" y1="24" x2="-22" y2="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><path d="M -26 -30 L -26 30 L 36 0 Z" fill="rgba(194,65,12,.06)" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><line x1="36" y1="0" x2="48" y2="0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><text fill="#8a94ab" stroke="none" x="-18" y="-20" font-size="11" font-weight="700">+</text><text fill="#8a94ab" stroke="none" x="-18" y="27" font-size="11" font-weight="700">−</text><text fill="currentColor" stroke="none" x="-4" y="4" text-anchor="middle" font-size="9" font-weight="700">OA</text><circle cx="-48" cy="-24" r="3.8" fill="#fff" stroke="currentColor" stroke-width="1.8"></circle><circle cx="-48" cy="24" r="3.8" fill="#fff" stroke="currentColor" stroke-width="1.8"></circle><circle cx="48" cy="0" r="3.8" fill="#fff" stroke="currentColor" stroke-width="1.8"></circle></svg></div>
+  <div class="pbody">
+    <h3>运算放大器 <small>Op-Amp</small></h3>
+    <div class="pins">接线：左上为反相输入（−）、左下为同相输入（+）、右侧为输出；顶部电源脚仅作示意</div>
+    <p class="desc">高增益差分放大器，配上反馈电阻可做同相/反相放大、跟随器、加法器和积分器。左侧上方是反相输入、下方是同相输入、右侧是输出，顶部引脚接正电源（仅作接线示意）。输出摆幅由「轨电压」参数决定。</p>
+    <div class="fml"><span>物理</span>理想运放「虚短虚断」；闭环增益由反馈网络决定，输出被轨电压限幅</div>
+    <div class="chips"><span class="chip">开环增益<i></i></span><span class="chip">轨电压<i>V</i></span><span class="chip">输出电阻<i>Ω</i></span></div>
+    <div class="tip"><span>提示</span>没有负反馈时它会直接冲到轨电压；做跟随器把输出直接接回反相输入。</div>
+  </div>
+</article>
+<article class="part" id="p-ic-comp">
+  <div class="sym"><svg class="sym" viewBox="-58 -34 116 68" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="-48" y1="-24" x2="-22" y2="-24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><line x1="-48" y1="24" x2="-22" y2="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><path d="M -26 -30 L -26 30 L 36 0 Z" fill="rgba(194,65,12,.06)" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><line x1="36" y1="0" x2="48" y2="0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><text fill="#8a94ab" stroke="none" x="-18" y="-20" font-size="11" font-weight="700">+</text><text fill="#8a94ab" stroke="none" x="-18" y="27" font-size="11" font-weight="700">−</text><text fill="currentColor" stroke="none" x="-4" y="4" text-anchor="middle" font-size="9" font-weight="700">&gt;</text><circle cx="-48" cy="-24" r="3.8" fill="#fff" stroke="currentColor" stroke-width="1.8"></circle><circle cx="-48" cy="24" r="3.8" fill="#fff" stroke="currentColor" stroke-width="1.8"></circle><circle cx="48" cy="0" r="3.8" fill="#fff" stroke="currentColor" stroke-width="1.8"></circle></svg></div>
+  <div class="pbody">
+    <h3>电压比较器 <small>Comparator</small></h3>
+    <div class="pins">接线：左上为反相输入、左下为同相输入、右侧为输出</div>
+    <p class="desc">比较同相与反相输入，差值为正时输出摆到正轨电压、为负时摆到负轨电压，不做线性放大。适合做阈值检测、过零比较；摆幅同样由「轨电压」参数决定。</p>
+    <div class="fml"><span>物理</span>只看符号：同相 &gt; 反相输出摆到正轨，反之摆到负轨，不做线性放大</div>
+    <div class="chips"><span class="chip">开环增益<i></i></span><span class="chip">轨电压<i>V</i></span><span class="chip">输出电阻<i>Ω</i></span></div>
+    <div class="tip"><span>提示</span>适合阈值检测、过零比较；输出是「非高即低」，别指望它做放大。</div>
+  </div>
+</article>
+<article class="part" id="p-ic-dff">
+  <div class="sym"><svg class="sym" viewBox="-58 -34 116 68" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="-48" y1="-24" x2="-22" y2="-24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><line x1="-48" y1="24" x2="-22" y2="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><path d="M -26 -30 L -26 30 L 36 0 Z" fill="rgba(194,65,12,.06)" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><line x1="36" y1="0" x2="48" y2="0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><text fill="#8a94ab" stroke="none" x="-18" y="-21" font-size="8" font-weight="700">D</text><text fill="#8a94ab" stroke="none" x="-18" y="27" font-size="8" font-weight="700">C</text><path d="M -22 18 L -16 24 L -22 30" stroke-width="1.4" fill="none" stroke="currentColor"></path><text fill="currentColor" stroke="none" x="-2" y="4" text-anchor="middle" font-size="9" font-weight="700">D-FF</text><circle cx="-48" cy="-24" r="3.8" fill="#fff" stroke="currentColor" stroke-width="1.8"></circle><circle cx="-48" cy="24" r="3.8" fill="#fff" stroke="currentColor" stroke-width="1.8"></circle><circle cx="48" cy="0" r="3.8" fill="#fff" stroke="currentColor" stroke-width="1.8"></circle></svg></div>
+  <div class="pbody">
+    <h3>D 触发器 <small>D Flip-Flop</small></h3>
+    <div class="pins">接线：左上 D、左下时钟（带三角标记）、右侧 Q</div>
+    <p class="desc">在时钟上升沿把 D 端的电平锁存到 Q，用于分频、计数与状态记忆。左侧上方是 D、下方是时钟，右侧是 Q；没有时钟沿时 Q 保持不变。</p>
+    <div class="fml"><span>物理</span>时钟上升沿把 D 锁存到 Q；没有时钟沿时 Q 保持不变</div>
+    <div class="chips"><span class="chip">开环增益<i></i></span><span class="chip">轨电压<i>V</i></span><span class="chip">输出电阻<i>Ω</i></span></div>
+    <div class="tip"><span>提示</span>用来做分频、计数、状态记忆；时钟必须是干净的 0/1 跳变。</div>
+  </div>
+</article>
+</div>
+<h3 class="gtitle" id="g-开关-继电器-Switches">开关 / 继电器 Switches</h3>
+<div class="pgrid">
+<article class="part" id="p-sw-SPST">
+  <div class="sym"><svg class="sym" viewBox="-32 -26 64 52" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="-24" y1="0" x2="-10" y2="0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><line x1="10" y1="0" x2="24" y2="0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><circle cx="-10" cy="0" r="2.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></circle><circle cx="10" cy="0" r="2.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></circle><line x1="-10" y1="0" x2="9" y2="-13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="swblade"></line></svg></div>
+  <div class="pbody">
+    <h3>单刀单掷开关 <small>SPST Switch</small></h3>
+    <div class="pins">接线：左右两端</div>
+    <p class="desc">点按属性面板里的按钮即可在通/断之间切换，代表手动开关或按键。断开时两端完全不通。</p>
+    <div class="fml"><span>物理</span>闭合时电阻约为 0，断开时完全不通</div>
+    <div class="chips"><span class="chip">开关状态（通/断）<i></i></span></div>
+    <div class="tip"><span>提示</span>点属性里的按钮即可切换；用来模拟手动开关或按键。</div>
+  </div>
+</article>
+<article class="part" id="p-sw-SPDT">
+  <div class="sym"><svg class="sym" viewBox="-32 -26 64 52" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="-24" y1="0" x2="-10" y2="0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><line x1="24" y1="-24" x2="12" y2="-24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><line x1="24" y1="24" x2="12" y2="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><circle cx="-10" cy="0" r="2.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></circle><circle cx="12" cy="-24" r="2.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></circle><circle cx="12" cy="24" r="2.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></circle><line x1="-10" y1="0" x2="10.4" y2="-22.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="swblade"></line><text fill="#8a94ab" stroke="none" x="20" y="-30" text-anchor="end" font-size="8.5" font-weight="700">1</text><text fill="#8a94ab" stroke="none" x="20" y="36" text-anchor="end" font-size="8.5" font-weight="700">2</text></svg></div>
+  <div class="pbody">
+    <h3>单刀双掷开关 <small>SPDT Switch</small></h3>
+    <div class="pins">接线：左侧公共端，右上、右下两个掷位</div>
+    <p class="desc">左侧是公共端，右上、右下是两路触点；点按属性面板的按钮在两掷位之间切换，可用来选择两路信号或做正反转控制。</p>
+    <div class="fml"><span>物理</span>公共端只与一个掷位接通，另一路开路</div>
+    <div class="chips"><span class="chip">开关状态<i></i></span></div>
+    <div class="tip"><span>提示</span>可做两路信号选择；未使用的掷位悬空按开路处理，不会报错。</div>
+  </div>
+</article>
+<article class="part" id="p-relay">
+  <div class="sym"><svg class="sym" viewBox="-32 -26 64 52" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="-24" y1="-24" x2="-16" y2="-24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><line x1="16" y1="-24" x2="24" y2="-24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><circle cx="-10.5" cy="-24" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></circle><circle cx="-3.5" cy="-24" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></circle><circle cx="3.5" cy="-24" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></circle><circle cx="10.5" cy="-24" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></circle><text fill="#8a94ab" stroke="none" x="-26" y="-30" text-anchor="end" font-size="8" font-weight="700">A</text><text fill="#8a94ab" stroke="none" x="26" y="-30" font-size="8" font-weight="700">K</text><line x1="0" y1="-17" x2="0" y2="12" fill="none" stroke="#8a94ab" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3"></line><line x1="-24" y1="24" x2="-12" y2="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><line x1="12" y1="24" x2="24" y2="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><circle cx="-12" cy="24" r="2.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></circle><circle cx="12" cy="24" r="2.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></circle><line x1="-12" y1="24" x2="9" y2="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="swblade"></line></svg></div>
+  <div class="pbody">
+    <h3>继电器 <small>Relay</small></h3>
+    <div class="pins">接线：上方两脚是线圈 A/K，下方是触点（公共、常开）</div>
+    <p class="desc">线圈得电后吸合触点，用小电流控制大电流，同时实现电气隔离。线圈两端视为电感，记得并联续流二极管。</p>
+    <div class="fml"><span>物理</span>线圈电流 &gt; Ipull 吸合、&lt; Ihold 释放，两者之间有迟滞；触点实现电气隔离</div>
+    <div class="chips"><span class="chip">线圈电阻 Rcoil<i>Ω</i></span><span class="chip">线圈电感 L<i>H</i></span><span class="chip">吸合电流 Ipull<i>A</i></span><span class="chip">释放电流 Ihold<i>A</i></span></div>
+    <div class="tip"><span>提示</span>线圈是电感，记得并一个续流二极管；用小电流控制大电流就靠它。</div>
+  </div>
+</article>
+</div>
+<h3 class="gtitle" id="g-保护-其他-Protection">保护 / 其他 Protection</h3>
+<div class="pgrid">
+<article class="part" id="p-fuse">
+  <div class="sym"><svg class="sym" viewBox="-32 -26 64 52" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="-24" y1="0" x2="-14" y2="0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><line x1="14" y1="0" x2="24" y2="0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><rect x="-14" y="-8" width="28" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></rect><line x1="-10" y1="0" x2="10" y2="0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></line></svg></div>
+  <div class="pbody">
+    <h3>保险丝 <small>Fuse</small></h3>
+    <div class="pins">接线：左右两端</div>
+    <p class="desc">流过电流时累积发热量 ∫i²dt，超过「熔断 I²t」设定值即熔断，之后相当于断路，用来保护电路。阻值是冷态小电阻（默认 0.05 Ω），熔断后需要重新放置。</p>
+    <div class="fml"><span>物理</span>按焦耳积分判定：∫i²dt 达到设定值即熔断，熔断后呈开路</div>
+    <div class="chips"><span class="chip">阻值<i>Ω</i></span><span class="chip">熔断 I²t<i>A²·s</i></span></div>
+    <div class="tip"><span>提示</span>过流越猛熔得越快，正好演示时间-电流特性；熔断后要重新放置一个。</div>
+  </div>
+</article>
+<article class="part" id="p-buzzer">
+  <div class="sym"><svg class="sym" viewBox="-32 -26 64 52" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="-24" y1="0" x2="-12" y2="0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><line x1="12" y1="0" x2="24" y2="0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><path d="M -12 -12 L 12 -12 L 12 12 L -12 12 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M -12 -12 a 14 14 0 0 0 0 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path><line x1="-14" y1="-8" x2="-8" y2="-14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></line></svg></div>
+  <div class="pbody">
+    <h3>蜂鸣器 <small>Buzzer</small></h3>
+    <div class="pins">接线：左右两端</div>
+    <p class="desc">两端加电压后，电流达到「导通电流」阈值就发声，用于通断、报警提示。内阻默认 16 Ω，注意不要直接接在高压上。</p>
+    <div class="fml"><span>物理</span>电流达到 Ion 时发声，符号上会出现声波弧线</div>
+    <div class="chips"><span class="chip">导通电流 Ion<i>A</i></span><span class="chip">内阻 Ron<i>Ω</i></span></div>
+    <div class="tip"><span>提示</span>内阻很小，别直接接高压；串个电阻限制电流更安全。</div>
+  </div>
+</article>
+<article class="part" id="p-connector">
+  <div class="sym"><svg class="sym" viewBox="-32 -26 64 52" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="-24" y1="0" x2="-10" y2="0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><path d="M -10 -7 L 2 -7 L 2 7 L -10 7 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M 2 -4 L 10 -4 M 2 4 L 10 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+  <div class="pbody">
+    <h3>连接器（同名网络） <small>Net Connector</small></h3>
+    <div class="pins">接线：单引脚，另有网络名</div>
+    <p class="desc">把同名网络连在一起，用于跨区域连线或做外部端口。放置后可在属性里给网络命名，同名的连接器自动属于同一节点。</p>
+    <div class="fml"><span>物理</span>名称相同的连接器自动并入同一电气节点，相当于「跨画布跳线」</div>
+    <div class="chips"><span class="chip">网络名（如 NET1）<i></i></span></div>
+    <div class="tip"><span>提示</span>适合把画布两端的连线接起来，省掉长距离绕线；悬空时按地处理。</div>
+  </div>
+</article>
+<article class="part" id="p-ground">
+  <div class="sym"><svg class="sym" viewBox="-32 -26 64 52" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="0" y1="0" x2="0" y2="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><line x1="-10" y1="10" x2="10" y2="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><line x1="-6.5" y1="14.5" x2="6.5" y2="14.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><line x1="-3" y1="19" x2="3" y2="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line></svg></div>
+  <div class="pbody">
+    <h3>接地 <small>Ground</small></h3>
+    <div class="pins">接线：单引脚</div>
+    <p class="desc">电路参考零电位，其他电压都相对它测量。每条回路至少要有一个接地点，否则仿真可能报「没有参考地」。</p>
+    <div class="fml"><span>物理</span>定义 0 V 参考点，所有电压都相对它测量</div>
+    <div class="chips"><span class="chip muted">无可调参数</span></div>
+    <div class="tip"><span>提示</span>每条回路至少要有一个接地，否则会报「方程组奇异」。</div>
+  </div>
+</article>
+</div>
+<h3 class="gtitle" id="g-仪表-Instruments">仪表 Instruments</h3>
+<div class="pgrid">
+<article class="part" id="p-vprobe">
+  <div class="sym"><svg class="sym" viewBox="-32 -26 64 52" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="-24" y1="0" x2="-11" y2="0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><line x1="11" y1="0" x2="24" y2="0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><circle cx="0" cy="0" r="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></circle><text fill="currentColor" stroke="none" x="0" y="4" text-anchor="middle" font-size="11" font-weight="700">V</text><circle cx="-24" cy="0" r="4.6" fill="#d9534f" stroke="#a33" stroke-width="1.2"></circle><circle cx="24" cy="0" r="4.6" fill="#2a2f3a" stroke="#111" stroke-width="1.2"></circle><text fill="#d9534f" stroke="none" x="-24" y="-9" text-anchor="middle" font-size="9" font-weight="700">+</text><text fill="#2a2f3a" stroke="none" x="24" y="-9" text-anchor="middle" font-size="9" font-weight="700">−</text></svg></div>
+  <div class="pbody">
+    <h3>电压表 <small>Voltmeter</small></h3>
+    <div class="pins">接线：左右两脚：红（+）、黑（−）</div>
+    <p class="desc">并联测量两点之间的电压，相当于理想电压表（输入电阻默认 1 GΩ，可在属性里调小）。跨接在元件两端即可读 u(t)，属性里显示实时值。</p>
+    <div class="fml"><span>物理</span>并联测量两点电位差，输入电阻默认 1 GΩ，近似理想电压表</div>
+    <div class="chips"><span class="chip">输入电阻 Rint<i>Ω</i></span></div>
+    <div class="tip"><span>提示</span>黑脚悬空按地处理（读红点对地电压）；双击表计可看波形 + FFT。</div>
+  </div>
+</article>
+<article class="part" id="p-iprobe">
+  <div class="sym"><svg class="sym" viewBox="-32 -26 64 52" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="-24" y1="0" x2="-11" y2="0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><line x1="11" y1="0" x2="24" y2="0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><circle cx="0" cy="0" r="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></circle><text fill="currentColor" stroke="none" x="0" y="4" text-anchor="middle" font-size="11" font-weight="700">A</text><circle cx="-24" cy="0" r="4.6" fill="#d9534f" stroke="#a33" stroke-width="1.2"></circle><circle cx="24" cy="0" r="4.6" fill="#2a2f3a" stroke="#111" stroke-width="1.2"></circle><text fill="#d9534f" stroke="none" x="-24" y="-9" text-anchor="middle" font-size="9" font-weight="700">+</text><text fill="#2a2f3a" stroke="none" x="24" y="-9" text-anchor="middle" font-size="9" font-weight="700">−</text></svg></div>
+  <div class="pbody">
+    <h3>电流表 <small>Ammeter</small></h3>
+    <div class="pins">接线：串入支路：红（+）→ 黑（−）为正方向</div>
+    <p class="desc">串联在支路里测电流，相当于理想电流表（内阻为零）。串进去的支路电流方向从 pin0 流向 pin1，反向读数会显示为负。</p>
+    <div class="fml"><span>物理</span>内阻为零的理想电流表，读数即该支路电流；反向显示负值</div>
+    <div class="chips"><span class="chip muted">无可调参数</span></div>
+    <div class="tip"><span>提示</span>一定要串联，不能并在元件两端（那会等于短路）。</div>
+  </div>
+</article>
+<article class="part" id="p-scope">
+  <div class="sym"><svg class="sym" viewBox="-80 -48 162 130" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="-70" y="-36" width="78" height="40" rx="4" fill="#0e1526" stroke="#3a4b6b" stroke-width="1.2"/><line x1="-70" y1="-31" x2="8" y2="-31" stroke="rgba(96,130,170,.28)" stroke-width=".7"/><line x1="-70" y1="-26" x2="8" y2="-26" stroke="rgba(96,130,170,.28)" stroke-width=".7"/><line x1="-70" y1="-21" x2="8" y2="-21" stroke="rgba(96,130,170,.28)" stroke-width=".7"/><line x1="-70" y1="-16" x2="8" y2="-16" stroke="rgba(96,130,170,.28)" stroke-width=".7"/><line x1="-70" y1="-11" x2="8" y2="-11" stroke="rgba(96,130,170,.28)" stroke-width=".7"/><line x1="-70" y1="-6" x2="8" y2="-6" stroke="rgba(96,130,170,.28)" stroke-width=".7"/><line x1="-70" y1="-1" x2="8" y2="-1" stroke="rgba(96,130,170,.28)" stroke-width=".7"/><line x1="-62.2" y1="-36" x2="-62.2" y2="4" stroke="rgba(96,130,170,.28)" stroke-width=".7"/><line x1="-54.4" y1="-36" x2="-54.4" y2="4" stroke="rgba(96,130,170,.28)" stroke-width=".7"/><line x1="-46.6" y1="-36" x2="-46.6" y2="4" stroke="rgba(96,130,170,.28)" stroke-width=".7"/><line x1="-38.8" y1="-36" x2="-38.8" y2="4" stroke="rgba(96,130,170,.28)" stroke-width=".7"/><line x1="-31" y1="-36" x2="-31" y2="4" stroke="rgba(96,130,170,.28)" stroke-width=".7"/><line x1="-23.200000000000003" y1="-36" x2="-23.200000000000003" y2="4" stroke="rgba(96,130,170,.28)" stroke-width=".7"/><line x1="-15.399999999999999" y1="-36" x2="-15.399999999999999" y2="4" stroke="rgba(96,130,170,.28)" stroke-width=".7"/><line x1="-7.600000000000001" y1="-36" x2="-7.600000000000001" y2="4" stroke="rgba(96,130,170,.28)" stroke-width=".7"/><line x1="0.20000000000000284" y1="-36" x2="0.20000000000000284" y2="4" stroke="rgba(96,130,170,.28)" stroke-width=".7"/><polyline points="-64,0 -58,-16 -52,12 -46,-12 -40,8 -34,-6 -28,4 -22,-2 -16,1 -10,-1" fill="none" stroke="#5ee08a" stroke-width="1.6"/><rect x="-75" y="-42" width="150" height="84" rx="9" fill="#28324a" stroke="currentColor" stroke-width="2"></rect><text fill="#e05252" stroke="none" x="-36" y="50" text-anchor="middle" font-size="8" font-weight="700">CH1</text><text fill="#3ba7e0" stroke="none" x="36" y="50" text-anchor="middle" font-size="8" font-weight="700">CH2</text><line x1="-48" y1="42" x2="-48" y2="54" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><line x1="-24" y1="42" x2="-24" y2="54" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><line x1="24" y1="42" x2="24" y2="54" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><line x1="48" y1="42" x2="48" y2="54" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><circle cx="-48" cy="60" r="5.6" fill="#d9534f" stroke="#a33" stroke-width="1.4"></circle><circle cx="-24" cy="60" r="5.6" fill="#2a2f3a" stroke="#111" stroke-width="1.4"></circle><circle cx="24" cy="60" r="5.6" fill="#d9534f" stroke="#a33" stroke-width="1.4"></circle><circle cx="48" cy="60" r="5.6" fill="#2a2f3a" stroke="#111" stroke-width="1.4"></circle><text fill="#d9534f" stroke="none" x="-48" y="76" text-anchor="middle" font-size="8.5" font-weight="700">R1</text><text fill="#3a4150" stroke="none" x="-24" y="76" text-anchor="middle" font-size="8.5" font-weight="700">B1</text><text fill="#d9534f" stroke="none" x="24" y="76" text-anchor="middle" font-size="8.5" font-weight="700">R2</text><text fill="#3a4150" stroke="none" x="48" y="76" text-anchor="middle" font-size="8.5" font-weight="700">B2</text></svg></div>
+  <div class="pbody">
+    <h3>示波器机身 <small>Oscilloscope</small></h3>
+    <div class="pins">接线：下方四个接线柱：红1/黑1 → CH1，红2/黑2 → CH2</div>
+    <p class="desc">机身下方有四个接线端，左边两个是 CH1（红正、黑负）、右边两个是 CH2。把红端接到要观察的节点、黑端接参考地，下方波形面板就按时显示 u(t)。可以切换 Y-T、X-Y、频谱，也能选段放大或全屏查看。</p>
+    <div class="fml"><span>物理</span>双通道、非电气元件，不加载被测电路；悬空接线柱按地处理</div>
+    <div class="chips"><span class="chip muted">无可调参数</span></div>
+    <div class="tip"><span>提示</span>放下机身就能直接接线，不必再放探头；双击机身可打开 FFT 分析。</div>
+  </div>
+</article>
+</div>
+<h3 class="gtitle" id="g-数字门-Logic-Gates">数字门 Logic Gates</h3>
+<div class="pgrid">
+<article class="part" id="p-logic-NOT">
+  <div class="sym"><svg class="sym" viewBox="-58 -34 116 68" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="-48" y1="0" x2="-30" y2="0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><rect x="-30" y="-26" width="56" height="52" rx="6" fill="rgba(224,82,140,.06)" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></rect><text fill="currentColor" stroke="none" x="-2" y="4" text-anchor="middle" font-size="10" font-weight="700">NOT</text><line x1="26" y1="0" x2="42" y2="0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><circle cx="36" cy="0" r="3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></circle><circle cx="-48" cy="0" r="3.8" fill="#fff" stroke="currentColor" stroke-width="1.8"></circle><circle cx="48" cy="0" r="3.8" fill="#fff" stroke="currentColor" stroke-width="1.8"></circle><text fill="#8a94ab" stroke="none" x="-37" y="-5" text-anchor="middle" font-size="8" font-weight="600">1</text><text fill="#8a94ab" stroke="none" x="39" y="-9" text-anchor="middle" font-size="8" font-weight="600">3</text></svg></div>
+  <div class="pbody">
+    <h3>非门 NOT <small>NOT Gate</small></h3>
+    <div class="pins">接线：左 1 输入、右 3 输出</div>
+    <p class="desc">输出与输入相反，输入高电平输出低电平。两个 NOT 交叉相连会构成最简单的双稳态锁存，靠反馈保持状态；输入端不要悬空。</p>
+    <div class="fml"><span>物理</span>输出 = NOT 输入；阈值可用 Vih/Vil 调整，带迟滞可做整形</div>
+    <div class="chips"><span class="chip">高电平阈值 Vih<i>V</i></span><span class="chip">低电平阈值 Vil<i>V</i></span><span class="chip">输出电阻<i>Ω</i></span><span class="chip">输出高电平 Voh<i>V</i></span><span class="chip">输出低电平 Vol<i>V</i></span></div>
+    <div class="tip"><span>提示</span>两个 NOT 交叉相连就是最简单的双稳态锁存。</div>
+  </div>
+</article>
+<article class="part" id="p-logic-BUF">
+  <div class="sym"><svg class="sym" viewBox="-58 -34 116 68" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="-48" y1="0" x2="-30" y2="0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><rect x="-30" y="-26" width="56" height="52" rx="6" fill="rgba(224,82,140,.06)" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></rect><text fill="currentColor" stroke="none" x="-2" y="4" text-anchor="middle" font-size="10" font-weight="700">BUF</text><line x1="26" y1="0" x2="48" y2="0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><circle cx="-48" cy="0" r="3.8" fill="#fff" stroke="currentColor" stroke-width="1.8"></circle><circle cx="48" cy="0" r="3.8" fill="#fff" stroke="currentColor" stroke-width="1.8"></circle><text fill="#8a94ab" stroke="none" x="-37" y="-5" text-anchor="middle" font-size="8" font-weight="600">1</text><text fill="#8a94ab" stroke="none" x="39" y="-9" text-anchor="middle" font-size="8" font-weight="600">3</text></svg></div>
+  <div class="pbody">
+    <h3>缓冲器 BUF <small>BUF Gate</small></h3>
+    <div class="pins">接线：左 1 输入、右 3 输出</div>
+    <p class="desc">输出跟随输入，用来增强驱动或隔离前后级。它不改变逻辑电平，只做信号整形与缓冲。</p>
+    <div class="fml"><span>物理</span>输出跟随输入，用来增强驱动或隔离前后级</div>
+    <div class="chips"><span class="chip">高/低阈值<i>V</i></span><span class="chip">输出电阻<i>Ω</i></span><span class="chip">输出高/低电平<i>V</i></span></div>
+    <div class="tip"><span>提示</span>不改变逻辑电平，只做整形与缓冲。</div>
+  </div>
+</article>
+<article class="part" id="p-logic-AND">
+  <div class="sym"><svg class="sym" viewBox="-58 -34 116 68" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="-48" y1="-24" x2="-30" y2="-24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><line x1="-48" y1="24" x2="-30" y2="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><rect x="-30" y="-26" width="56" height="52" rx="6" fill="rgba(224,82,140,.06)" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></rect><text fill="currentColor" stroke="none" x="-2" y="4" text-anchor="middle" font-size="10" font-weight="700">AND</text><line x1="26" y1="0" x2="48" y2="0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><circle cx="-48" cy="-24" r="3.8" fill="#fff" stroke="currentColor" stroke-width="1.8"></circle><circle cx="-48" cy="24" r="3.8" fill="#fff" stroke="currentColor" stroke-width="1.8"></circle><circle cx="48" cy="0" r="3.8" fill="#fff" stroke="currentColor" stroke-width="1.8"></circle><text fill="#8a94ab" stroke="none" x="-37" y="-30" text-anchor="middle" font-size="8" font-weight="600">1</text><text fill="#8a94ab" stroke="none" x="-37" y="36" text-anchor="middle" font-size="8" font-weight="600">2</text><text fill="#8a94ab" stroke="none" x="39" y="-9" text-anchor="middle" font-size="8" font-weight="600">3</text></svg></div>
+  <div class="pbody">
+    <h3>与门 AND <small>AND Gate</small></h3>
+    <div class="pins">接线：左 1、2 输入，右 3 输出</div>
+    <p class="desc">两个输入都为高时输出才为高，相当于「与」。常用来做条件使能，任一输入为低就封锁输出。</p>
+    <div class="fml"><span>物理</span>两输入都为高才输出高，相当于「与」；常做条件使能</div>
+    <div class="chips"><span class="chip">高/低阈值<i>V</i></span><span class="chip">输出电阻<i>Ω</i></span><span class="chip">输出高/低电平<i>V</i></span></div>
+    <div class="tip"><span>提示</span>任一输入为低就封锁输出，适合做「安全联锁」。</div>
+  </div>
+</article>
+<article class="part" id="p-logic-NAND">
+  <div class="sym"><svg class="sym" viewBox="-58 -34 116 68" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="-48" y1="-24" x2="-30" y2="-24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><line x1="-48" y1="24" x2="-30" y2="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><rect x="-30" y="-26" width="56" height="52" rx="6" fill="rgba(224,82,140,.06)" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></rect><text fill="currentColor" stroke="none" x="-2" y="4" text-anchor="middle" font-size="10" font-weight="700">NAND</text><line x1="26" y1="0" x2="42" y2="0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><circle cx="36" cy="0" r="3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></circle><circle cx="-48" cy="-24" r="3.8" fill="#fff" stroke="currentColor" stroke-width="1.8"></circle><circle cx="-48" cy="24" r="3.8" fill="#fff" stroke="currentColor" stroke-width="1.8"></circle><circle cx="48" cy="0" r="3.8" fill="#fff" stroke="currentColor" stroke-width="1.8"></circle><text fill="#8a94ab" stroke="none" x="-37" y="-30" text-anchor="middle" font-size="8" font-weight="600">1</text><text fill="#8a94ab" stroke="none" x="-37" y="36" text-anchor="middle" font-size="8" font-weight="600">2</text><text fill="#8a94ab" stroke="none" x="39" y="-9" text-anchor="middle" font-size="8" font-weight="600">3</text></svg></div>
+  <div class="pbody">
+    <h3>与非门 NAND <small>NAND Gate</small></h3>
+    <div class="pins">接线：左 1、2 输入，右 3 输出</div>
+    <p class="desc">先与再取反，只有两个输入都为高时输出为低。它是数字电路里最通用的门，任何逻辑都能用它搭出来。</p>
+    <div class="fml"><span>物理</span>先与再取反，两输入都为高时输出低；万能的通用门</div>
+    <div class="chips"><span class="chip">高/低阈值<i>V</i></span><span class="chip">输出电阻<i>Ω</i></span><span class="chip">输出高/低电平<i>V</i></span></div>
+    <div class="tip"><span>提示</span>任何逻辑都能用 NAND 搭出来，数字电路里最常用。</div>
+  </div>
+</article>
+<article class="part" id="p-logic-OR">
+  <div class="sym"><svg class="sym" viewBox="-58 -34 116 68" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="-48" y1="-24" x2="-30" y2="-24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><line x1="-48" y1="24" x2="-30" y2="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><rect x="-30" y="-26" width="56" height="52" rx="6" fill="rgba(224,82,140,.06)" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></rect><text fill="currentColor" stroke="none" x="-2" y="4" text-anchor="middle" font-size="10" font-weight="700">OR</text><line x1="26" y1="0" x2="48" y2="0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><circle cx="-48" cy="-24" r="3.8" fill="#fff" stroke="currentColor" stroke-width="1.8"></circle><circle cx="-48" cy="24" r="3.8" fill="#fff" stroke="currentColor" stroke-width="1.8"></circle><circle cx="48" cy="0" r="3.8" fill="#fff" stroke="currentColor" stroke-width="1.8"></circle><text fill="#8a94ab" stroke="none" x="-37" y="-30" text-anchor="middle" font-size="8" font-weight="600">1</text><text fill="#8a94ab" stroke="none" x="-37" y="36" text-anchor="middle" font-size="8" font-weight="600">2</text><text fill="#8a94ab" stroke="none" x="39" y="-9" text-anchor="middle" font-size="8" font-weight="600">3</text></svg></div>
+  <div class="pbody">
+    <h3>或门 OR <small>OR Gate</small></h3>
+    <div class="pins">接线：左 1、2 输入，右 3 输出</div>
+    <p class="desc">任一输入为高输出即为高，相当于「或」。多路信号「有任意一路有效」的场合用它合并。</p>
+    <div class="fml"><span>物理</span>任一输入为高输出即为高；多路信号「有任意一路有效」就合并</div>
+    <div class="chips"><span class="chip">高/低阈值<i>V</i></span><span class="chip">输出电阻<i>Ω</i></span><span class="chip">输出高/低电平<i>V</i></span></div>
+    <div class="tip"><span>提示</span>做报警汇总、多路触发最直观。</div>
+  </div>
+</article>
+<article class="part" id="p-logic-NOR">
+  <div class="sym"><svg class="sym" viewBox="-58 -34 116 68" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="-48" y1="-24" x2="-30" y2="-24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><line x1="-48" y1="24" x2="-30" y2="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><rect x="-30" y="-26" width="56" height="52" rx="6" fill="rgba(224,82,140,.06)" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></rect><text fill="currentColor" stroke="none" x="-2" y="4" text-anchor="middle" font-size="10" font-weight="700">NOR</text><line x1="26" y1="0" x2="42" y2="0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><circle cx="36" cy="0" r="3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></circle><circle cx="-48" cy="-24" r="3.8" fill="#fff" stroke="currentColor" stroke-width="1.8"></circle><circle cx="-48" cy="24" r="3.8" fill="#fff" stroke="currentColor" stroke-width="1.8"></circle><circle cx="48" cy="0" r="3.8" fill="#fff" stroke="currentColor" stroke-width="1.8"></circle><text fill="#8a94ab" stroke="none" x="-37" y="-30" text-anchor="middle" font-size="8" font-weight="600">1</text><text fill="#8a94ab" stroke="none" x="-37" y="36" text-anchor="middle" font-size="8" font-weight="600">2</text><text fill="#8a94ab" stroke="none" x="39" y="-9" text-anchor="middle" font-size="8" font-weight="600">3</text></svg></div>
+  <div class="pbody">
+    <h3>或非门 NOR <small>NOR Gate</small></h3>
+    <div class="pins">接线：左 1、2 输入，右 3 输出</div>
+    <p class="desc">先或再取反，只有两个输入都为低时输出才为高。常用于 RS 锁存器的置位/复位端。</p>
+    <div class="fml"><span>物理</span>先或再取反，两输入都为低时输出高</div>
+    <div class="chips"><span class="chip">高/低阈值<i>V</i></span><span class="chip">输出电阻<i>Ω</i></span><span class="chip">输出高/低电平<i>V</i></span></div>
+    <div class="tip"><span>提示</span>常做 RS 锁存器的置位/复位端。</div>
+  </div>
+</article>
+<article class="part" id="p-logic-XOR">
+  <div class="sym"><svg class="sym" viewBox="-58 -34 116 68" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="-48" y1="-24" x2="-30" y2="-24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><line x1="-48" y1="24" x2="-30" y2="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><rect x="-30" y="-26" width="56" height="52" rx="6" fill="rgba(224,82,140,.06)" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></rect><text fill="currentColor" stroke="none" x="-2" y="4" text-anchor="middle" font-size="10" font-weight="700">XOR</text><line x1="26" y1="0" x2="48" y2="0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><circle cx="-48" cy="-24" r="3.8" fill="#fff" stroke="currentColor" stroke-width="1.8"></circle><circle cx="-48" cy="24" r="3.8" fill="#fff" stroke="currentColor" stroke-width="1.8"></circle><circle cx="48" cy="0" r="3.8" fill="#fff" stroke="currentColor" stroke-width="1.8"></circle><text fill="#8a94ab" stroke="none" x="-37" y="-30" text-anchor="middle" font-size="8" font-weight="600">1</text><text fill="#8a94ab" stroke="none" x="-37" y="36" text-anchor="middle" font-size="8" font-weight="600">2</text><text fill="#8a94ab" stroke="none" x="39" y="-9" text-anchor="middle" font-size="8" font-weight="600">3</text></svg></div>
+  <div class="pbody">
+    <h3>异或门 XOR <small>XOR Gate</small></h3>
+    <div class="pins">接线：左 1、2 输入，右 3 输出</div>
+    <p class="desc">两输入不同则输出高，相同则输出低，也叫「异或」，可做半加和与相位比较。</p>
+    <div class="fml"><span>物理</span>两输入不同则输出高，可做半加和与相位比较</div>
+    <div class="chips"><span class="chip">高/低阈值<i>V</i></span><span class="chip">输出电阻<i>Ω</i></span><span class="chip">输出高/低电平<i>V</i></span></div>
+    <div class="tip"><span>提示</span>和 ADDER 配合就是半加器；也用来做「只允许一路有效」。</div>
+  </div>
+</article>
+<article class="part" id="p-logic-XNOR">
+  <div class="sym"><svg class="sym" viewBox="-58 -34 116 68" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="-48" y1="-24" x2="-30" y2="-24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><line x1="-48" y1="24" x2="-30" y2="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><rect x="-30" y="-26" width="56" height="52" rx="6" fill="rgba(224,82,140,.06)" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></rect><text fill="currentColor" stroke="none" x="-2" y="4" text-anchor="middle" font-size="10" font-weight="700">XNOR</text><line x1="26" y1="0" x2="42" y2="0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line><circle cx="36" cy="0" r="3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></circle><circle cx="-48" cy="-24" r="3.8" fill="#fff" stroke="currentColor" stroke-width="1.8"></circle><circle cx="-48" cy="24" r="3.8" fill="#fff" stroke="currentColor" stroke-width="1.8"></circle><circle cx="48" cy="0" r="3.8" fill="#fff" stroke="currentColor" stroke-width="1.8"></circle><text fill="#8a94ab" stroke="none" x="-37" y="-30" text-anchor="middle" font-size="8" font-weight="600">1</text><text fill="#8a94ab" stroke="none" x="-37" y="36" text-anchor="middle" font-size="8" font-weight="600">2</text><text fill="#8a94ab" stroke="none" x="39" y="-9" text-anchor="middle" font-size="8" font-weight="600">3</text></svg></div>
+  <div class="pbody">
+    <h3>同或门 XNOR <small>XNOR Gate</small></h3>
+    <div class="pins">接线：左 1、2 输入，右 3 输出</div>
+    <p class="desc">两输入相同则输出高，不同则输出低，是 XOR 的反相。常用于相等比较和序列检测。</p>
+    <div class="fml"><span>物理</span>两输入相同则输出高，是 XOR 的反相</div>
+    <div class="chips"><span class="chip">高/低阈值<i>V</i></span><span class="chip">输出电阻<i>Ω</i></span><span class="chip">输出高/低电平<i>V</i></span></div>
+    <div class="tip"><span>提示</span>常用于相等比较与序列检测。</div>
+  </div>
+</article>
+</div>
+
+  <h2 id="sim">仿真设置</h2>
+  <div class="h2en">Simulation</div>
+  <div class="card">
+    <p><b>总时长</b>：从 t = 0 算到哪里。观察上电、充电、衰减这类一次性过程时，取 5 个 τ（RC 或 L/R）就够看出趋势。</p>
+    <p><b>间隔（时间步长）</b>：决定了曲线的时间分辨率，也决定计算量。经验上取「最短时间常数 / 20」；电容 100 µF 配 10 kΩ（τ = 1 s）用 10 ms 足够，射频级 LC 回路则要 µs 甚至 ns。</p>
+    <p><b>瞬态 / 稳态</b>：瞬态从 0 算到总时长后停住，适合一次性过程；稳态会一直循环运行，时间轴锁定在交流源周期上、固定显示 3 个周期，适合看稳定后的正弦响应。</p>
+    <p><b>运行 / 暂停</b>：运行中随时可暂停再继续；到终点后再点运行会从头开始。计算在本机完成，不上传、不联网。</p>
+    <p><b>状态条</b>：显示就绪 / 仿真中 / 已暂停 / 运行结束，以及当前 t。若报错会直接给出原因，见下方排查表。</p>
+  </div>
+
+  <h2 id="scope">示波器与读数</h2>
+  <div class="h2en">Scope &amp; meters</div>
+  <div class="card">
+    <p><b>接线</b>：示波器机身下方四个接线柱——<b>红1</b>/<b>黑1</b> 之间电压 → <b>CH1</b>，<b>红2</b>/<b>黑2</b> 之间电压 → <b>CH2</b>，直接用导线接进电路即可；悬空的接线柱按地处理，所以只接红端就是「该点对地电压」。机身是非电气元件，不会加载被测电路。</p>
+    <p><b>齿轮设置</b>：点机身上的设置按钮打开「示波器设置」——CH1 伏/格、CH2 伏/格、时间 秒/格、X-Y 图量程（X 满量程 / Y 满量程）都在这里，每项都能点「自动」由量程自适应，也可以直接输入数值。</p>
+    <p><b>X-Y（李萨如）</b>：把 CH1 当 X、CH2 当 Y 画李萨如图形，可分别设 X、Y 满量程。两路同频时是一个椭圆，相位差变化时椭圆张合。</p>
+    <p><b>读数</b>：选中元件后在属性面板读它两端的 u(t) 与流过的 i(t)；电压表、电流表在弹窗里显示数值，并有峰值 / 有效值 / 频率统计。</p>
+    <p><b>播放头</b>：波形区下方有滑块，拖动即可把时间定位到某个时刻并刷新所有读数（显示 t = … s）；运行结束后停住不动，方便逐点核对。</p>
+  </div>
+
+  <h2 id="fft">频谱分析（FFT）</h2>
+  <div class="h2en">Spectrum analysis</div>
+  <div class="card">
+    <p>双击电压表、电流表或示波器机身，打开信号分析面板：上方是时域波形，下方是傅里叶幅值谱（右轴为频率），并给出峰值频率等统计。可切换窗口长度与窗函数（汉宁 / 矩形 / 布莱克曼），窗长越长频率分辨率越高、时间分辨率越低。</p>
+    <p class="note">没有波形数据时会提示「无波形数据可供频谱分析」——先运行一次仿真，并确认通道已接到电路上。</p>
+  </div>
+
+  <h2 id="examples">内置示例 · 10 个</h2>
+  <div class="h2en">Example circuits</div>
+  <table>
+    <tr><th>示例</th><th>电路是什么</th><th>建议动手改</th></tr>
+    <tr><td><b>分压电路</b><div class="sub">Voltage Divider</div></td><td>12 V 加在两个 10 kΩ 电阻上，中点读 6 V。</td><td>改一个电阻的阻值，看中点电压按 R2/(R1+R2) 变化。</td></tr>
+<tr><td><b>RC 充电</b><div class="sub">RC Charging</div></td><td>5 V 经 10 kΩ 给 100 µF 电容充电，τ = RC = 1 s。</td><td>把时间间隔调小，观察指数曲线的前 5 个 τ。</td></tr>
+<tr><td><b>半波整流</b><div class="sub">Half-wave Rectifier</div></td><td>二极管只放行 10 V 交流源的正半周，负载 1 kΩ。</td><td>把二极管反过来，波形整个翻到负半周。</td></tr>
+<tr><td><b>桥式整流</b><div class="sub">Bridge Rectifier</div></td><td>四只二极管把两个半周都翻成正向，得到脉动直流。</td><td>对比半波，看纹波频率翻倍。</td></tr>
+<tr><td><b>LED 限流</b><div class="sub">LED with Current Limiter</div></td><td>330 Ω 电阻从 5 V 给 LED 设定电流。</td><td>把电阻改小，看亮度变化与电流读数。</td></tr>
+<tr><td><b>共射放大</b><div class="sub">Common-emitter Amplifier</div></td><td>分压偏置的 NPN 级，发射极旁路电容，交流耦合输入、10 kΩ 负载。</td><td>改基极偏置电阻，看工作点与输出摆幅。</td></tr>
+<tr><td><b>MOS 开关</b><div class="sub">MOSFET Switch</div></td><td>栅极开关一闭合，N 沟道 MOS 导通，100 Ω 负载得电。</td><td>把栅极驱动换成方波，看开关瞬态。</td></tr>
+<tr><td><b>运放同相放大</b><div class="sub">Op-amp Non-inverting Amp</div></td><td>增益 1 + 10 kΩ/1 kΩ = 11；0.5 V 输入得 5.5 V 输出。</td><td>把反馈电阻减半，验证增益跟着变。</td></tr>
+<tr><td><b>运放比较器</b><div class="sub">Op-amp Comparator</div></td><td>两组分压送进比较器，输入高的那一路把输出推到高并点亮 LED。</td><td>调其中一组分压，看输出翻转的阈值点。</td></tr>
+<tr><td><b>AND 逻辑门</b><div class="sub">AND Logic Gate</div></td><td>两个开关驱动与门，只有两路都为高时 LED 才亮。</td><td>逐个切换开关，对照真值表核对。</td></tr>
+  </table>
+  <p class="note">从顶栏「示例电路」选一个即可载入，载入会覆盖当前画布（有未保存改动时会先提示）。</p>
+
+  <h2 id="files">保存、语言与隐私</h2>
+  <div class="h2en">Files, language &amp; privacy</div>
+  <div class="card">
+    <p><b>保存 / 打开</b><span class="tag">Pro</span>：保存按钮给电路命名后存到本机，文件夹图标进入「电路」列表，可随时打开。存盘会记录每个元件、导线、参数与旋转角度，读回数量与存盘一致。</p>
+    <p><b>免费版与 Pro</b>：内置示例、运行、示波器、读数与频谱分析全部免费；放置元件、新建画布、保存电路需要一次买断的 Pro（App 内购买，非订阅），老付费用户自动解锁。换设备后用「恢复购买」即可，不必再付钱。</p>
+    <p><b>语言</b>：界面支持 English、简体中文、日本語、한국어、हिन्दी、العربية、Deutsch 七种；元件名与符号固定用英文与图形，便于对照教材。</p>
+    <p><b>离线</b>：全部计算在本机完成，无需账号、无广告、无统计，电路只存在设备上。详细条款见 <a href="privacy.html">隐私政策</a>。</p>
+  </div>
+
+  <h2 id="errors">常见报错与排查</h2>
+  <div class="h2en">Troubleshooting</div>
+  <table>
+    <tr><th>提示</th><th>原因</th><th>怎么修</th></tr>
+    <tr><td>「…」有引脚悬空，请用导线连接元件两端</td><td>某个元件的引脚没有接到任何网络</td><td>补线，或把不用的引脚接地；双掷开关空掷位、继电器空触点、集成块空脚不会报这条。</td></tr>
+    <tr><td>方程组奇异：请确认已接地、网络未悬空、理想电压源未成环</td><td>缺接地、子网络悬空，或两个理想电压源直接并联成环</td><td>加一个接地符号；用一个小电阻（如 1 Ω）拆开理想源环路。</td></tr>
+    <tr><td>电路中无可仿真元件，或全部元件接在同一网络上</td><td>画布是空的，或所有引脚被短到同一个节点</td><td>检查是不是把电源两端直接短接，或导线把整个支路绕过去了。</td></tr>
+    <tr><td>参数超出范围</td><td>R / C / L / 保险丝阻值被填成 0 或负数</td><td>无源元件值必须大于 0；想要「导线」请直接用导线。</td></tr>
+    <tr><td>运行后看不见波形</td><td>通道没接到电路，或改完电路没重新运行</td><td>确认红/黑接线柱接在节点上，再点一次运行。</td></tr>
+    <tr><td>波形是一条直线</td><td>量程太大，或信号本身是直流</td><td>点「自动」量程，或手动调小 伏/格。</td></tr>
+    <tr><td>X-Y 提示需要两路电压</td><td>只有一个通道有信号</td><td>把 CH2 也接到另一个节点（或换用双通道机身接线柱）。</td></tr>
+    <tr><td>改完参数结果没变</td><td>电路还没重新运行</td><td>点 ▶ 运行；或把顶栏切到稳态连续运行。</td></tr>
+  </table>
+
+  <h2 id="models">模型假设</h2>
+  <div class="h2en">Model assumptions</div>
+  <div class="card">
+    <p>元件都是理想化模型，便于对照教材又不至于失真：导线 0 Ω；电压表输入电阻很大（默认 1 GΩ）、电流表内阻为零；电压源内阻为零；三极管用 β 与热电压的指数模型；MOS 用阈值 + 平方律并带沟长调制；运放/比较器有开环增益、输出电阻与轨电压限幅；变压器是互感模型、由 k 决定漏感；继电器有吸合/释放迟滞；保险丝按 I²t 熔断；晶振为 BVD 模型；数字门按阈值判决并带输出电阻。</p>
+    <p class="note">因此结果适合理解趋势与量级，不适合当作器件手册里的精确参数。真实电路的寄生参数、温漂与器件离散性不在此模型中。</p>
+  </div>
+
+  <h2 id="contact">联系我们</h2>
+  <div class="h2en">Contact</div>
+  <div class="card">
+    <p>邮箱：<a href="mailto:thoexxr@hotmail.com">thoexxr@hotmail.com</a>（2 个工作日内回复）</p>
+    <p class="note">请附上：设备型号、iOS/iPadOS 版本、出问题的电路（可在「保存电路」里命名后截图或说明元件与参数）、期望结果与实际结果。截图能大幅加快定位。</p>
+    <p class="note">English support: write to the same address with your device model, iOS version, the circuit you built, and what you expected versus what you saw.</p>
+  </div>
+
+  <h2>English quick reference</h2>
+  <div class="h2en">For English readers</div>
+  <div class="card">
+    <ul>
+      <li><b>Place a part</b>: press and hold a part in the left library for ~0.3 s, drag it onto the canvas and release. A single tap adds nothing.</li>
+      <li><b>Wire</b>: pins are grey dots. Hold a pin for 0.1 s to enter wire mode (or use the Wire button), drag to another pin and release to snap.</li>
+      <li><b>Wiring rule</b>: a wire joins only at its two ends — pins it passes over and crossings in the middle are <i>not</i> connected. Add a junction dot where you need a mid connection.</li>
+      <li><b>Simulate</b>: set total time and step in the top bar (step defaults to 1/100 of total), then press ▶. Transient stops at the end; Steady keeps looping over 3 AC cycles.</li>
+      <li><b>Scope</b>: the body's four terminals drive CH1 (Red1–Blk1) and CH2 (Red2–Blk2); a floating terminal reads as ground. Each channel has its own V/div, and X-Y draws a Lissajous figure.</li>
+      <li><b>Readings</b>: tap a part for u(t) and i(t) in the inspector; double-tap a meter or the scope body for the waveform plus FFT spectrum.</li>
+      <li><b>Errors</b>: "dangling pins" means a pin has no net; "singular matrix" means a missing ground, a floating net, or two ideal voltage sources in a loop.</li>
+      <li><b>Free vs Pro</b>: examples, simulation, scope, meters and FFT are free; placing parts, starting a new canvas and saving need the one-time Pro unlock (non-consumable, restorable).</li>
+      <li><b>Files</b>: Save stores the circuit on the device; only parts, wires, values and rotations are kept.</li>
     </ul>
   </div>
 
   <footer>
-    <p style="margin:0">© 2026 Circuit Lab Simulator · <a href="index.html">Home</a> · <a href="privacy.html">Privacy Policy</a></p>
+    <p style="margin:0">© 2026 Circuit Lab Simulator · <a href="index.html">Home</a> · <a href="privacy.html">Privacy Policy</a> · 最后更新：2026-12-14</p>
   </footer>
 </div>
 </body>
